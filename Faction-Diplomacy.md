@@ -51,6 +51,6 @@ There are plans to include a more complex faction trading system, with a limit o
 As for alpha 2, that would expand the time limit to 2 or 3 months, there are huge plans for new features! Code basement was set up, so it's only a matter of time and effort. Here is a list of TODO features:
 * Reputation is updating when the global score is updating
 * Monthly briefing change to inform news about factions and to more FTA lore specific info
-* Negotiations to manually assign treaties. Help treaty to spawn factional missions. There are also raw ideas about the research treaty or split the concept of help treaty into different entities. Ideas and suggestions are welcome here, check out our Discord server.
+* Negotiations to manually assign treaties. Help treaty to spawn factional missions. There are also raw ideas about the research treaty or split the concept of help treaty into different entities. Ideas and suggestions are welcome here, check out our [Discord server](https://discord.gg/xhFatGq).
 * Interfaction relations. Resistance does not like VOID, VOID does not like Enigma, and so on. When the player rises reputation score with one faction, another goes down.
 Any ideas are welcome, especially due to alpha 1 and alpha 2 stages.
