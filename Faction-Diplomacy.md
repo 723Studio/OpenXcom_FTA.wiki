@@ -6,6 +6,11 @@ Factions can generate missions by their own if you decide to help them by signin
 
 ## Rulesets
 Faction properties should be defined in `diplomacyFactions:` section. Its rules can load these properties:
+| Property| Data type | Description | Default |
+| --- | --- | --- | --- |
+| name | string | Used in the system to identify faction | required |
+| git status |  | List all new or modified files |
+
 `name: string`- required
 
 `description: string`- describes the faction in the INFO section of diplomacy state
@@ -43,6 +48,8 @@ Faction properties should be defined in `diplomacyFactions:` section. Its rules 
 `  STR_ENGINEER: 1`
 
 `  STR_SOLDIER: 3`
+
+
 
 
 ## Future plans
