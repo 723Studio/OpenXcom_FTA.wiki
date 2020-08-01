@@ -9,55 +9,46 @@ Faction properties should be defined in `diplomacyFactions:` section. Its rules 
 | Property| Data type | Description | Default |
 | --- | --- | --- | --- |
 | name | string | Used in the system to identify faction | required |
-| git status |  | List all new or modified files |
+| description| string | Describes the faction in the INFO section of diplomacy state | "NONE" |
+| background | string | A background that will be used for big states | "BACK13.SCR" |
+| cardBackground | string | A background that will be used for "faction cards" in diplomacy state | |
+| discoverResearch | string | Faction will be discovered after this research is discovered | |
+| discoverEvent | string | Event, that would be spawned after faction was discovered, to say hello | |
+| startingReputation | int | Reputation score, that would be set when the game starts | 0 |
+| genMissionFreq | int | A chance to run the mission script | 0 |
+| helpTreatyMissions | weighted list | List of missionScripts to run when faction has help treaty | |
+| sellingSet | map (string to int) | List of items for faction purchase state and minimum reputation level, that is needed to purchase | |
 
-`name: string`- required
-
-`description: string`- describes the faction in the INFO section of diplomacy state
-
-`background: string`- a background that will be used for big states
-
-`cardBackground: string` - a background that will be used for "faction cards" in diplomacy state
-
-`discoverResearch: string` - faction will be discovered after this research is discovered
-
-`discoverEvent: string` - event, that would be spawned after faction was discovered, to say hello
-
-`startingReputation: int` - reputation score, that would be set when the game starts
-
-`genMissionFreq: int` chance to run the mission script
-
-`helpTreatyMissions` weighted list of missionScripts to run when faction has help treaty
-
-`  testScript: 100 #everything from missionScript id working except labels and conditions, weights used instead`
-
-`sellingSet` list of items for faction purchase state and minimum reputation level, that is needed to purchase
-
-`  STR_PISTOL: 0` #items supported
-
-`  STR_PISTOL_CLIP: -1` #can be purchased even with unfriendly reputation level
-
-`  STR_PERSONAL_ARMOR: 2` #and armors
-
-`  STR_STINGRAY_LAUNCHER: 0` #and craft weapons
-
-`  STR_SKYRANGER: 2` #and crafts
-
-`  STR_SCIENTIST: 0` #and personnel
-
-`  STR_ENGINEER: 1`
-
-`  STR_SOLDIER: 3`
-
-
-
+Exapmle of diplomacyFaction ruleset:
+```
+  - name: STR_RESISTANCE
+    description: STR_RESISTANCE_DESCRIPTION
+    background: STR_RESISTANCE_BACKGROUND.SCR
+    cardBackground: RESISTANCE_DIPLOMACY_CARD.SCR
+    discoverResearch: STR_RESISTANCE_CONTACT
+    discoverEvent: STR_RESISTANCE_DISCOVER
+    startingReputation: 27
+    genMissionFreq: 100 #100% chance to run the script
+    helpTreatyMissions:
+      testScript: 100 #everything from missionScript id working except labels and conditions, weights used instead
+    sellingSet:
+      STR_PISTOL: 0  #items supported
+      STR_PISTOL_CLIP: -1 #can be purchased even with unfriendly reputation level
+      STR_STINGRAY_LAUNCHER: 0 #and crafts weapons
+      STR_STINGRAY_MISSILES: -1
+      STR_SKYRANGER: 2 #and crafts
+      STR_SCIENTIST: 0 #and personnel
+      STR_ENGINEER: 1
+      STR_SOLDIER: 3
+      STR_PERSONAL_ARMOR: 2 #and armors
+```
 
 ## Future plans
 There are tons of ideas about the diplomacy system, the current version of the game engine is very limited due to its pre-alpha state. As far as Alpha 1 FTA would limit the game with the first month, currently, there is no support for affecting the reputation score and reputation level. For now, the player can't change treaties, it would be possible to do from the Negotiation system. There is a rule (at least for now) that when discover faction that appears to be friendly, help treaty is signed by default, so even with alpha 1 mission generation from Resistance help treaty would be working, though, the player would not be able to cancel it with game UI (temporal solution for alpha 1). 
 There are plans to include a more complex faction trading system, with a limit of supply based on current reputation as well as adding factional modification for the entity price. This would make a breaking change the syntax for `sellingSet:` part. Any code advice or even the contribution here would be very welcome!
 As for alpha 2, that would expand the time limit to 2 or 3 months, there are huge plans for new features! Code basement was set up, so it's only a matter of time and effort. Here is a list of TODO features:
-* Reputation is updating when the global score is updating
-* Monthly briefing change to inform news about factions and to more FTA lore specific info
-* Negotiations to manually assign treaties. Help treaty to spawn factional missions. There are also raw ideas about the research treaty or split the concept of help treaty into different entities. Ideas and suggestions are welcome here, check out our [Discord server](https://discord.gg/xhFatGq).
-* Interfaction relations. Resistance does not like VOID, VOID does not like Enigma, and so on. When the player rises reputation score with one faction, another goes down.
-Any ideas are welcome, especially due to alpha 1 and alpha 2 stages.
+* Reputation is updating when the global score is updating and with own sources;
+* Monthly briefing change to inform news about factions and to more FTA lore specific info;
+* Negotiations system with full dialogue to interact with faction - get information, unlock researches, assign treaties, even spawn events and missions. Help treaty to spawn factional missions. There are also raw ideas about the research treaty or split the concept of help treaty into different entities. Ideas and suggestions are welcome here, check out our [Discord server](https://discord.gg/xhFatGq).
+* Interfaction relations. Resistance does not like VOID very much and does not like Enigma too, VOID hates Enigma and do not like Resistance, Enigma does not like everyone. When the player rises reputation score with one faction, another goes down.
+Any ideas are welcome, especially due to alpha 1 and alpha 2 stages!
