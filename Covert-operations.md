@@ -4,22 +4,57 @@ Covert operations are a very important feature of X-COM: From the Ashes feature,
 ![New Covert operation UI](https://media.discordapp.net/attachments/701188029544529920/714180300737085470/unknown.png?width=1451&height=907)
 
 ## Rulesets
-| Property| Data type | Description | Default |
-| --- | --- | --- | --- |
-| name | string | Used in the system to identify faction | required |
-| description | string | Describes the faction in the INFO section of diplomacy state | "NONE" |
-| successBackground failureBackground| string | A background that will be used for big states | "BACK13.SCR" |
-| successDescription failureDescription | string | A background that will be used for "faction cards" in diplomacy state | |
-| successDescription failureDescription | string | Faction will be discovered after this research is discovered | |
-| successMusic failureMusic | string | Event, that would be spawned after faction was discovered, to say hello | |
-| successEvent failureEvent| string | A chance to run the mission script | |
-| progressEvent | string | A chance to run the mission script | |
-| requires | vector::string | A chance to run the mission script | |
-| requiresBaseFunc | vector::string | A chance to run the mission script | |
-| soldierSlots| int | A chance to run the mission script | |
-| soldierSlots| int | A chance to run the mission script | |
-| soldierSlots| int | A chance to run the mission script | |
-
-
-| helpTreatyMissions | weighted list | List of missionScripts to run when faction has help treaty | |
-| sellingSet | map (string to int) | List of items for faction purchase state and minimum reputation level, that is needed to purchase | |
+```
+  - name: STR_TEST_OPERATION
+    description: STR_TEST_OPERATION_DESCRIPTION
+    itemSpaceLimit: 5
+    baseChances: 0
+    costs: 20
+    soldierSlots: 2
+    danger: 5
+    requiresBuyBaseFunc: [HQ]
+    requiredReputationLvl:
+      STR_RESISTANCE: 1
+    optionalSoldierSlots: 2
+    scientistSlots: 2
+    engineerSlots: 1
+    allowedArmor:
+      - STR_NONE_UC
+    successEvent: STR_SUCCESS_COVERT_OPERATION
+    failureEvent: STR_FAILURE_COVERT_OPERATION
+    successDescription: "Congratz on making some cool test operation with success!"
+    failureDescription: "Oink! This test operation fails in the name of covert operation system testing!"
+    successEveryItemList:
+      STR_STINGRAY_LAUNCHER: 1
+      STR_STINGRAY_MISSILES: 5
+      STR_AVALANCHE_LAUNCHER: 1
+      STR_AVALANCHE_MISSILES: 3   
+      # STR_XCOM_EX_COMMANDER_CORPSE: 2
+      # STR_MIB_AGENT_CORPSE: 3 
+      # STR_POLICE_BATON: 10
+      # STR_COMBAT_KNIFE: 2
+      # STR_PISTOL: 1
+      # STR_PISTOL_CLIP: 1
+      # STR_PISTOL_AA_CLIP: 1
+      # STR_PDW: 1
+      # STR_PDW_AA_CLIP: 1
+      # STR_SMG: 1
+      # STR_SMG_CLIP: 1
+      # STR_SMG_AA_CLIP: 1
+      # STR_RIFLE: 1
+      # STR_RIFLE_CLIP: 1
+      # STR_RIFLE_AA_CLIP: 1
+      # STR_SNIPER_RIFLE: 1
+      # STR_SNIPER_RIFLE_CLIP: 1
+    successScore: 100
+    successFunds: -15
+    #successMusic: GMNEWMAR
+    successResearchList:
+      - STR_MOTION_SCANNER
+    successReputationScore:
+      STR_RESISTANCE: 5
+    instantTrapDeployment: 
+      STR_GENERAL_TRAP: 100
+    trapChance: 100
+    # instantSuccessDeployment:
+    #   STR_GENERAL_TRAP: 100```
