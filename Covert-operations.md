@@ -4,38 +4,47 @@ Covert operations are a very important feature of X-COM: From the Ashes feature,
 ![New Covert operation UI](https://media.discordapp.net/attachments/701188029544529920/714180300737085470/unknown.png?width=1451&height=907)
 
 ## Rulesets
-```
-  - name: STR_TEST_OPERATION
-    description: STR_TEST_OPERATION_DESCRIPTION
-    itemSpaceLimit: 5
-    baseChances: 0
-    costs: 20
-    soldierSlots: 2
-    danger: 5
-    requiresBuyBaseFunc: [HQ]
-    requiredReputationLvl:
-      STR_RESISTANCE: 1
-    optionalSoldierSlots: 2
-    scientistSlots: 2
-    engineerSlots: 1
-    allowedArmor:
-      - STR_NONE_UC
-    successEvent: STR_SUCCESS_COVERT_OPERATION
-    failureEvent: STR_FAILURE_COVERT_OPERATION
-    successDescription: "Congratz on making some cool test operation with success!"
-    failureDescription: "Oink! This test operation fails in the name of covert operation system testing!"
-    successEveryItemList:
-      STR_STINGRAY_LAUNCHER: 1
-      STR_STINGRAY_MISSILES: 5
-    successScore: 100
-    successFunds: -15
-    #successMusic: GMNEWMAR
-    successResearchList:
-      - STR_MOTION_SCANNER
-    successReputationScore:
-      STR_RESISTANCE: 5
-    instantTrapDeployment: 
-      STR_GENERAL_TRAP: 100
-    trapChance: 100
-    # instantSuccessDeployment:
-    #   STR_GENERAL_TRAP: 100```
+| Property| Data type | Description | Default |
+| --- | --- | --- | --- |
+| name | string | Used in the system to identify faction | required |
+| description | string | Describes the faction in the INFO section of diplomacy state | "NONE" |
+| successBackground & failureBackground| string | A background that will be used for FinishCovertOperation state (when operation was resolved with success or failure) | "BACK13.SCR" |
+| successDescription & failureDescription | string |  Description that will be used for FinishCovertOperation state (when operation was resolved with success or failure) | |
+| successMusic & failureMusic | string | Event, that would be spawned after faction was discovered, to say hello | |
+| successEvent & failureEvent| string | A chance to run the mission script | |
+| progressEvent | string | A chance to run the mission script | |
+| successScore & failureScore | int | A chance to run the mission script | |
+| successFunds & failureFunds | int | A chance to run the mission script | |
+| successEveryItemList failureEveryItemList | map (string to int) | A chance to run the mission script | |
+| successWeightedItemList failureWeightedItemList | weighted list | List of missionScripts to run when faction has help treaty | |
+| successResearchList & failureResearchList | vector::string | A chance to run the mission script | |
+| successMissions & failureMissions | weighted list | List of missionScripts to run when faction has help treaty | |
+| instantTrapDeployment | weighted list | List of missionScripts to run when faction has help treaty | |
+| instantSuccessDeployment | weighted list | List of missionScripts to run when faction has help treaty | |
+| requiredReputationLvl | map (string to int) | A chance to run the mission script | |
+| successReputationScore failureReputationScore | map (string to int) | A chance to run the mission script | |
+| requires | vector::string | A chance to run the mission script | |
+| requiresBaseFunc | vector::string | A chance to run the mission script | |
+| optionalSoldierSlots | int | A chance to run the mission script | Required value > 0 ! |
+| scientistSlots | int | A chance to run the mission script | |
+| engineerSlots | int | A chance to run the mission script | |
+| optionalSoldierEffect | int | A chance to run the mission script | |
+| scientistEffect| int | A chance to run the mission script | |
+| engineerEffect| int | A chance to run the mission script | |
+| baseChances| int | A chance to run the mission script | |
+| optionalSoldierEffect | int | A chance to run the mission script | |
+| costs| int | A chance to run the mission script | |
+| progressEventChance| int | A chance to run the mission script | |
+| trapChance| int | A chance to run the mission script | |
+| danger| int | A chance to run the mission script | |
+| engineerEffect| int | A chance to run the mission script | |
+| baseChances| int | A chance to run the mission script | |
+| optionalSoldierEffect | int | A chance to run the mission script | |
+| costs| int | A chance to run the mission script | |
+| itemSpaceLimit | double | A chance to run the mission script | |
+| itemSpaceEffect | double | A chance to run the mission script | |
+| requiredItems | map (string to int) | A chance to run the mission script | |
+| allowedArmor | vector::string | A chance to run the mission script | |
+| armorEffect | int | A chance to run the mission script | |
+| soldierTypeEffectiveness | map (string to int) | A chance to run the mission script | |
+| specialRule |string | A chance to run the mission script | |
