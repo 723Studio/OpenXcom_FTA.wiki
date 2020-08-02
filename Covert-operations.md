@@ -6,8 +6,8 @@ Covert operations are a very important feature of X-COM: From the Ashes feature,
 ## Rulesets
 | Property| Data type | Description | Default |
 | --- | --- | --- | --- |
-| name | string | Used in the system to identify faction | required |
-| description | string | Describes the faction in the INFO section of diplomacy state | "NONE" |
+| name | string | Used in the system to identify covert operation | required |
+| description | string | Describes the operation in its start state | |
 | successBackground & failureBackground| string | A background that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | "BACK13.SCR" |
 | successDescription & failureDescription | string |  Description that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | |
 | successMusic & failureMusic | string | Music that will be played on FinishCovertOperation state (when the operation was resolved with success or failure) | "GMMARS"/"GMLOSE" |
