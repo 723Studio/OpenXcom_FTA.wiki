@@ -8,7 +8,7 @@ Covert operations are a very important feature of X-COM: From the Ashes feature,
 | --- | --- | --- | --- |
 | name | string | Used in the system to identify covert operation | required |
 | description | string | Describes the operation in its start state | |
-| successBackground & failureBackground| string | A background that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | "BACK13.SCR" |
+| successBackground & failureBackground| string | A background that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | |
 | successDescription & failureDescription | string |  Description that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | |
 | successMusic & failureMusic | string | Music that will be played on FinishCovertOperation state (when the operation was resolved with success or failure) | "GMMARS"/"GMLOSE" |
 | successEvent & failureEvent| string | Event, that would be spawned after the operation was resolved with success or failure | |
