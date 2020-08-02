@@ -27,25 +27,6 @@ Covert operations are a very important feature of X-COM: From the Ashes feature,
     successEveryItemList:
       STR_STINGRAY_LAUNCHER: 1
       STR_STINGRAY_MISSILES: 5
-      STR_AVALANCHE_LAUNCHER: 1
-      STR_AVALANCHE_MISSILES: 3   
-      # STR_XCOM_EX_COMMANDER_CORPSE: 2
-      # STR_MIB_AGENT_CORPSE: 3 
-      # STR_POLICE_BATON: 10
-      # STR_COMBAT_KNIFE: 2
-      # STR_PISTOL: 1
-      # STR_PISTOL_CLIP: 1
-      # STR_PISTOL_AA_CLIP: 1
-      # STR_PDW: 1
-      # STR_PDW_AA_CLIP: 1
-      # STR_SMG: 1
-      # STR_SMG_CLIP: 1
-      # STR_SMG_AA_CLIP: 1
-      # STR_RIFLE: 1
-      # STR_RIFLE_CLIP: 1
-      # STR_RIFLE_AA_CLIP: 1
-      # STR_SNIPER_RIFLE: 1
-      # STR_SNIPER_RIFLE_CLIP: 1
     successScore: 100
     successFunds: -15
     #successMusic: GMNEWMAR
