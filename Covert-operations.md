@@ -13,6 +13,7 @@ Covert operations are a very important feature of X-COM: From the Ashes feature,
 | successMusic & failureMusic | string | Music that will be played on FinishCovertOperation state (when the operation was resolved with success or failure) | "GMMARS"/"GMLOSE" |
 | successEvent & failureEvent| string | Event, that would be spawned after the operation was resolved with success or failure | |
 | progressEvent | string | Event, that would be spawned after the operation | |
+| repeatProgressEvent | bool | Event, that would be spawned after the operation | |
 | successScore & failureScore | int | A chance to run the mission script | |
 | successFunds & failureFunds | int | A chance to run the mission script | |
 | successEveryItemList failureEveryItemList | map (string to int) | A chance to run the mission script | |
