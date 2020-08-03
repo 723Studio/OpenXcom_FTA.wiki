@@ -17,7 +17,11 @@ Faction properties should be defined in `diplomacyFactions:` section. Its rules 
 | startingReputation | int | Reputation score, that would be set when the game starts | 0 |
 | genMissionFreq | int | A chance to run the mission script | 0 |
 | helpTreatyMissions | weighted list | List of missionScripts to run when faction has help treaty | |
+| genEventFreq| int | A chance to run the event script | 0 |
+| helpTreatyEvents| weighted list | List of eventScripts to run when faction has help treaty | |
 | sellingSet | map (string to int) | List of items for faction purchase state and minimum reputation level, that is needed to purchase | |
+
+
 
 Exapmle of diplomacyFaction ruleset:
 ```
