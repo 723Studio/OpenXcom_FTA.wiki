@@ -2,7 +2,7 @@ Faction diplomacy is a new feature of X-Com: Frome the Ashes. It represents dyna
 
 ## Gameplay
 Factions are the new entity of the game, once they are discovered they are shown in UI (diplomacy button, that replaces Funding in Gepscape and Sell/sack button in Basescape). Every discovered faction has a current reputation score and reputation level. The reputation score is updating dynamically, there would be a lot of ways to affect it - by doing missions, researches, etc. The reputation level is updated monthly based on a current reputation score and affects most aspects of faction behavior, for example on the selling list. Also reputation level is updating when the faction was discovered.
-Factions can generate missions by their own if you decide to help them by signing a help treaty. This would be additions missions that would be meant to increase reputation score, as well as gaining extra loot and experience.
+Factions can generate missions and events by their own, if you decide to help them by signing a help treaty. This would be additions missions that would be meant to increase reputation score, as well as gaining extra loot and experience.
 
 ## Rulesets
 Faction properties should be defined in `diplomacyFactions:` section. Its rules can load these properties:
