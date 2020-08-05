@@ -21,8 +21,6 @@ Faction properties should be defined in `diplomacyFactions:` section. Its rules 
 | helpTreatyEvents| weighted list | List of eventScripts to run when faction has help treaty | |
 | sellingSet | map (string to int) | List of items for faction purchase state and minimum reputation level, that is needed to purchase | |
 
-
-
 Exapmle of diplomacyFaction ruleset:
 ```
   - name: STR_RESISTANCE
@@ -46,6 +44,14 @@ Exapmle of diplomacyFaction ruleset:
       STR_SOLDIER: 3
       STR_PERSONAL_ARMOR: 2 #and armors
 ```
+
+### Other rulesets related to reputation mechanics:
+Geoscape Events and [Covert Operations](https://github.com/723Studio/OpenXcom_FTA/wiki/Covert-operations) can affect reputation scores directly. For Events new property added:
+```events:
+  - name: STR_INTEL_STATUS_REPORT_EVENT
+    timer: 60
+    reputationScore:
+      STR_RESISTANCE: 50```
 
 ## Future plans
 There are tons of ideas about the diplomacy system, the current version of the game engine is very limited due to its pre-alpha state. As far as Alpha 1 FTA would limit the game with the first month, currently, there is no support for affecting the reputation score and reputation level. For now, the player can't change treaties, it would be possible to do from the Negotiation system. There is a rule (at least for now) that when discover faction that appears to be friendly, help treaty is signed by default, so even with alpha 1 mission generation from Resistance help treaty would be working, though, the player would not be able to cancel it with game UI (temporal solution for alpha 1). 
