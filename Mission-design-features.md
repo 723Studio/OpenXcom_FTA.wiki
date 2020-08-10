@@ -1,0 +1,30 @@
+In FtA I want to introduce many new mission concepts, scenarios, and mechanics to advance vanilla game experience setting new objectives to a player, inspired with modern tactic and xcom-like games. In this article all corresponded ruleset properties listed to explain how to design new types of battlescape missions, divided by sections.
+
+## Alien deployment
+`extendedObjectiveType` - a string that would help the game to understand addition objectives by a string key. Can take values:
+* `STR_EVACUATION` - used to better represent mission results in debriefing. If set and there was something about `STR_FRIENDLY_VIP`(see below) in recovery processing, this rule would be used to set state title:
+```cpp
+		if (vipsSaved == 0 || (vipsSaved * 4) < vipsLost)
+		{
+			_txtTitle->setText(tr("STR_EVACUATION_FAILED"));
+		}
+		else if (vipsLost == 0 || (vipsLost * 4) < vipsSaved)
+		{
+			_txtTitle->setText(tr("STR_EVACUATION_SUCCESSFUL"));
+		}
+		else
+		{
+			_txtTitle->setText(tr("STR_EVACUATION_COMPLETE"));
+		}
+```  
+
+## Unit
+`specialObjectiveType` - a string, that represent some special rules for this unit and can take several string keys:
+* `STR_FRIENDLY_VIP` - used to summon friendly unit from an item, to make the game recover it with all info about its battlescape actions. Normally, spawned units on the player side are treated as a summons and are not recovered, for corner cases it can produce engineer, scientist, or a soldier of listed type if `civilianRecoveryType` set is spawned. With this setting, there is specific behavior for a friendly unit (controlled by the player). It can be saved if the mission is aborting like a normal soldier (if it is in starting or endpoint tiles). `civilianRecoveryType` property is also supported, but can't provide item as an alien in prison and if set to soldier type, the game generates a soldier of this type, but sets starting and current stats equal to unit's stats, and process unit as a soldier returning from the mission (with recovery time, stats and rank increase because of experience gained and mission log). Recovery is listed in debriefing separately in debriefing log with: 
+ ```
+en-US:
+   STR_VIP_SAVED: "V.I.P. SAVED" #survived in mission or extracted with evacuation, providing value points
+   STR_VIP_KILLED_BY_ALIENS: "V.I.P. KILLED BY ALIENS" #killed by aliens, providing -value points
+   STR_VIP_KILLED_BY_XCOM_OPERATIVES: "V.I.P. KILLED BY X-COM OPERATIVES" #killed with player's actions, providing -value * 3 points
+   STR_VIP_LOST: "V.I.P. LOST" #left behind, providing -value * 2 points
+```
