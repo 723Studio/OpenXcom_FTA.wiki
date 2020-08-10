@@ -1,4 +1,4 @@
-In FtA I want to introduce many new mission concepts, scenarios, and mechanics to advance vanilla game experience setting new objectives to a player, inspired with modern tactic and xcom-like games. In this article all corresponded ruleset properties listed to explain how to design new types of battlescape missions, divided by sections.
+In FtA I want to introduce many new mission concepts, scenarios, and mechanics to advance vanilla game experience setting new objectives to a player, inspired with modern tactic and xcom-like games. In this article all corresponded ruleset properties listed to explain how to design new types of battlescape missions, divided by sections. Unless otherwise stated all these features are available all time and **do not** require `ftaGame: true` ruleset property.
 
 ## Alien deployment
 ### Mission extended objectives
