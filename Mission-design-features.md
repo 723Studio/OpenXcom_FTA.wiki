@@ -1,6 +1,7 @@
 In FtA I want to introduce many new mission concepts, scenarios, and mechanics to advance vanilla game experience setting new objectives to a player, inspired with modern tactic and xcom-like games. In this article all corresponded ruleset properties listed to explain how to design new types of battlescape missions, divided by sections.
 
 ## Alien deployment
+### Mission extended objectives
 `extendedObjectiveType` - a string that would help the game to understand addition objectives by a string key. Can take values:
 * `STR_EVACUATION` - used to better represent mission results in debriefing. If set and there was something about `STR_FRIENDLY_VIP`(see below) in recovery processing, this rule would be used to set state title:
 ```cpp
@@ -16,7 +17,15 @@ In FtA I want to introduce many new mission concepts, scenarios, and mechanics t
 		{
 			_txtTitle->setText(tr("STR_EVACUATION_COMPLETE"));
 		}
-```  
+``` 
+### Altering deployment before map generation
+Two new properties to `alienDeployment` ruleset section were added:
+`alternativeDeployment:`- string with deployment that can be used in place of the original one.
+`alternativeDeploymentResearch:` - string with research name, that will be used as a trigger for changing deployment.
+
+Important - changing would be done after all other checks, like fake underwater alteration, or changing because of the custom mission. Result deployment can also have an alternative with the trigger if needed even more complex solutions (such jumps are limited to 100 in reasons of keeping sanity). Can be useful if you want to find another way to assault the alien base, for example, having a better attack plan, that would place the player in better conditions (or worse) because of his or her research achievements or with hidden triggers, like arcs. 
+
+ 
 
 ## Unit
 `specialObjectiveType` - a string, that represent some special rules for this unit and can take several string keys:
