@@ -1,12 +1,12 @@
 ## Overview
-This feature `customAnswers` ruleset property, that would if defined properly, alter Geoscape Event State, removing "OK" button and placing several buttons, that represent a player's reaction to the event. This feature does not require `ftaGame: true` property. A modder can define from 2 to 4 custom answers (the invalid number would make the game not loaded with error). For each case of the answer, UI would adapt buttons placement:
+This feature `customAnswers` ruleset property, that would if defined properly, alter Geoscape Event State, removing "OK" button and placing several buttons, that represent a player's reaction to the event. This feature **does not** require `ftaGame: true` property. A modder can define from 2 to 4 custom answers (the invalid number would make the game not loaded with error). For each case of the answer, UI would adapt buttons placement:
 ![2](https://media.discordapp.net/attachments/595071331222159361/739526875478622342/unknown.png?width=1309&height=913) 
 ![3](https://media.discordapp.net/attachments/595071331222159361/739564007438024764/unknown.png?width=1461&height=914)
 ![3](https://media.discordapp.net/attachments/595071331222159361/739564007438024764/unknown.png?width=1461&height=914)
 
 On hitting any button with LMB, the game would spawn all secondary events from the answers list (see below) to represent game reaction on player's choice. The secondary event would spawn at least in 30 minutes after that, giving time to open Ufopaedia if needed to show an article, that was unlocked from the primary event.
 
-Any article can have an additional description, that would help the player to make right choice. If any presented, on hitting the answer button with RMB small window with that description would be shown. It is recommended to make the player aware there is something under RMB.
+Any article can have an additional description, that would help the player to make the right choice. If any presented, on hitting the answer button with RMB small window with that description would be shown. It is recommended to make the player aware there is something under RMB.
 ![descr](https://media.discordapp.net/attachments/595071331222159361/739607603713146950/unknown.png?width=1442&height=913)
 
 ## Rulesets
