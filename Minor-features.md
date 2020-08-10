@@ -1,4 +1,4 @@
-Here is some summary of other minor FTA engine features, that are optional for the player/modder, as they needed to be enabled with mod's ruleset, user option (see "Advanced: button), or config file setting. All these features are available all time and do not require `ftaGame: true` ruleset property.
+Here is some summary of other minor FTA engine features, that are optional for the player/modder, as they needed to be enabled with mod's ruleset, user option (see "Advanced: button), or config file setting. All these features are available all time and **do not** require `ftaGame: true` ruleset property.
 
 ## Storage limit user options
 `containmentLimitsEnforced` added and functionality of `storageLimitsEnforced` was divided between these two user options. Some reasons for it listed in [discord message](https://discord.com/channels/699764481105854542/701188029544529920/740725247162187848) (to join Discord server use [this link](https://discord.gg/epmtzH9)).
