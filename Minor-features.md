@@ -16,3 +16,5 @@ With it, before `STR_UFOPEDIA_DECRYPTION` research article would be discovered, 
 ## Alien base detection
 `isHidden: true` - boolean base's `alienDeployment` property, that would hide alien base from every vanilla way to discover alien bases, but not for special ways introduced in FtA (special rules in covert operation ruleset).
 
+## Random unit stats
+`statsRandom` - arrey of unit stats in `units:` section (similar to usual `stats:` we have), that is used to randomize stats of a unit (not an XCOM soldier OFC) when it is generated on battlscape (spawned). Each stat is calculated separately in between (-value, +value). For example, unit fixed TU value is 60 (defined in `stats`) and TU in `statsRandom` is 15. Then the unit will be spawned with TUs from 45 to 75. Bravery would be rounded to 10.
