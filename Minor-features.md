@@ -12,3 +12,7 @@ With it, before `STR_UFOPEDIA_DECRYPTION` research article would be discovered, 
 
 ## New base construction
 `baseConstructionUnlockResearch` - a string property, that describes research that needs to be discovered before new base building. If it was not set, no effect, if described research was not yet discovered error message would appear - `STR_WE_CANT_BUILD_BASE: "CURRENTLY WE CAN'T BUILD ANOTHER BASE"`
+
+## Alien base detection
+`isHidden: true` - boolean base's `alienDeployment` property, that would hide alien base from every vanilla way to discover alien bases, but not for special ways introduced in FtA (special rules in covert operation ruleset).
+
