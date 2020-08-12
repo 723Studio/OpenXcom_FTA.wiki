@@ -10,6 +10,9 @@ A tiny feature, needed for X-COM: From the Ashes plot. A new global (not in any 
 
 With it, before `STR_UFOPEDIA_DECRYPTION` research article would be discovered, the Ufopadiea geoscape button would be unusable. 
 
+## Tech tree viewer disabling 
+`researchTreeDisabled: true` (default `false`) - disables Tech tree viewer feature (but not with debug mode on), for good or bad. I need to make sure it's clear for the player what to research and protect him or her from spoilers.
+
 ## New base construction
 `baseConstructionUnlockResearch` - a string property, that describes research that needs to be discovered before new base building. If it was not set, no effect, if described research was not yet discovered error message would appear - `STR_WE_CANT_BUILD_BASE: "CURRENTLY WE CAN'T BUILD ANOTHER BASE"`
 
