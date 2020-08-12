@@ -18,6 +18,22 @@ In FtA I want to introduce many new mission concepts, scenarios, and mechanics t
 			_txtTitle->setText(tr("STR_EVACUATION_COMPLETE"));
 		}
 ``` 
+* `STR_ITEM_EXTRACTION` - used to update debriefing title based on how many items, that are mission objectives (item ruleset property `missionObjective: true`) was recovered and compare to how many of them were spawned during the battlescape mission. This rule would be used to set state title:
+```cpp
+		if (_recoveredItemObjs == 0)
+		{
+			_txtTitle->setText(tr("STR_ITEM_EXTRACTION_FAILED"));
+		}
+		else if (_recoveredItemObjs == _game->getSavedGame()->getSavedBattle()->getItemObjectivesNumber())
+		{
+			_txtTitle->setText(tr("STR_ALL_OBJECTIVES_SECURED"));
+		}
+		else
+		{
+			_txtTitle->setText(tr("STR_OBJECTIVES_PARTIALLY_RECOVERED"));
+		}
+```
+
 ### Altering deployment before map generation
 Two new properties to `alienDeployment` ruleset section were added:
 `alternativeDeployment:`- string with deployment that can be used in place of the original one.
