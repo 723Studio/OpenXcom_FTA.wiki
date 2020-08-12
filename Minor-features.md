@@ -18,3 +18,6 @@ With it, before `STR_UFOPEDIA_DECRYPTION` research article would be discovered, 
 
 ## Random unit stats
 `statsRandom` - arrey of unit stats in `units:` section (similar to usual `stats:` we have), that is used to randomize stats of a unit (not an XCOM soldier OFC) when it is generated on battlscape (spawned). Each stat is calculated separately in between (-value, +value). For example, unit fixed TU value is 60 (defined in `stats`) and TU in `statsRandom` is 15. Then the unit will be spawned with TUs from 45 to 75. Bravery would be rounded to 10.
+
+## Items recovery on debriefing 
+`alienArtifact: true` - default value true, and then it will appear in debriefing info as `ALIEN ARTIFACTS` (vanilla behavior), but if set to `false`, it would appear as `STR_ITEMS_RECOVERED`. It is pure cometic property. 
