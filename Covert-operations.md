@@ -1,4 +1,7 @@
 ## Overview
+
+**WIP: this article is not finished yet, sorry =(**
+
 Covert operations are a very important feature of X-COM: From the Ashes feature, providing a lot of new gameplay experience for players and new opportunities for modders. 
 
 ![New Covert operation UI](https://media.discordapp.net/attachments/701188029544529920/714180300737085470/unknown.png?width=1451&height=907)
