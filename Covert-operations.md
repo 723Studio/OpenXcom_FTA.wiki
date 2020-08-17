@@ -1,6 +1,6 @@
 ## Overview
 
-**WIP: this article is not finished yet, sorry =(**
+**WIP: this article is not finished yet, can't find mental strength  document 100+ properties, sorry =(**
 
 Covert operations are a very important feature of X-COM: From the Ashes feature, providing a lot of new gameplay experience for players and new opportunities for modders. 
 
