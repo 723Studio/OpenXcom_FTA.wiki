@@ -11,52 +11,50 @@ Covert operations are a very important feature of X-COM: From the Ashes feature,
 | --- | --- | --- | --- |
 | name | string | Used in the system to identify covert operation | required |
 | description | string | Describes the operation in its start state | |
-| successBackground & failureBackground| string | A background that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | |
-| successDescription & failureDescription | string |  Description that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | |
-| successMusic & failureMusic | string | Music that will be played on FinishCovertOperation state (when the operation was resolved with success or failure) | "GMMARS"/"GMLOSE" |
-| successEvent & failureEvent| string | Event, that would be spawned after the operation was resolved with success or failure | |
-| progressEvent | string | Event, that would be spawned after the operation | |
-| repeatProgressEvent | bool | Event, that would be spawned after the operation | |
-| successScore & failureScore | int | A chance to run the mission script | |
-| successFunds & failureFunds | int | A chance to run the mission script | |
-| successEveryItemList failureEveryItemList | map (string to int) | A chance to run the mission script | |
-| successWeightedItemList failureWeightedItemList | weighted list | List of missionScripts to run when faction has help treaty | |
-| successResearchList & failureResearchList | vector::string | A chance to run the mission script | |
-| successMissions & failureMissions | weighted list | List of missionScripts to run when faction has help treaty | |
-| instantTrapDeployment | weighted list | List of missionScripts to run when faction has help treaty | |
-| instantSuccessDeployment | weighted list | List of missionScripts to run when faction has help treaty | |
-| requiredReputationLvl | map (string to int) | A chance to run the mission script | |
-| successReputationScore failureReputationScore | map (string to int) | A chance to run the mission script | |
-| requires | vector::string | A chance to run the mission script | |
-| requiresBaseFunc | vector::string | A chance to run the mission script | |
-| optionalSoldierSlots | int | A chance to run the mission script | Required value > 0 ! |
-| scientistSlots | int | A chance to run the mission script | |
-| engineerSlots | int | A chance to run the mission script | |
-| optionalSoldierEffect | int | A chance to run the mission script | |
-| scientistEffect| int | A chance to run the mission script | |
-| engineerEffect| int | A chance to run the mission script | |
-| baseChances| int | A chance to run the mission script | |
-| optionalSoldierEffect | int | A chance to run the mission script | |
-| costs| int | A chance to run the mission script | |
-| progressEventChance| int | A chance to run the mission script | |
-| trapChance| int | A chance to run the mission script | |
-| danger| int | A chance to run the mission script | |
-| engineerEffect| int | A chance to run the mission script | |
-| baseChances| int | A chance to run the mission script | |
-| optionalSoldierEffect | int | A chance to run the mission script | |
-| costs| int | A chance to run the mission script | |
-| itemSpaceLimit | double | A chance to run the mission script | |
-| itemSpaceEffect | double | A chance to run the mission script | |
-| requiredItems | map (string to int) | A chance to run the mission script | |
-| allowedArmor | vector::string | A chance to run the mission script | |
-| armorEffect | int | A chance to run the mission script | |
-| soldierTypeEffectiveness | map (string to int) | A chance to run the mission script | |
-| specialRule |string | A chance to run the mission script | |
+| successBackground / failureBackground| string | A background that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | |
+| successDescription / failureDescription | string |  Description that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | |
+| successMusic / failureMusic | string | Music that will be played on FinishCovertOperation state (when the operation was resolved with success or failure) | "GMMARS"/"GMLOSE" |
+| successEvent / failureEvent| string | Event, that would be spawned after the operation was resolved with success or failure | |
+| progressEvent | string | Event, that can be spawned in process of the operation | |
+| repeatProgressEvent | bool | Can progress operation event repeat its spawning? | false |
+| successScore / failureScore | int | Score, that would be added after the operation was resolved with success or failure. On critical failure `failureScore -= 300`, counts as XCOM_GEOSCAPE for loyalty | |
+| successFunds / failureFunds | int | Funds, that would be added after the operation was resolved with success or failure. | |
+| successEveryItemList / failureEveryItemList | map (string to int) | A list of items, that would be added after the operation was resolved with success or failure. | |
+| successWeightedItemList / failureWeightedItemList | weighted list | A weighted list of items, that would be added after the operation was resolved with success or failure. | |
+| successResearchList / failureResearchList | vector::string | A list of researches, that would be added after the operation was resolved with success or failure. | |
+| successMissions / failureMissions | weighted list | A weighted list of missions, that would be used to generate alien mission after the operation was resolved with success or failure. | |
+| instantTrapDeployment | weighted list | A weighted list of AlienDeployments, that would be used to choose the deployment to generate battlescape game, and would be pushed with operation's soldiers and its item container if the operation was failed and atrap was rolled (see. `trapChance`). | |
+| instantSuccessDeployment | weighted list | A weighted list of AlienDeployments, that would be used to choose the deployment to generate battlescape game, and would be pushed with operation's soldiers and its item container if operation ends with success. | |
+| requiredReputationLvl | map (string to int) | A list of faction reputation levels, that is needed to start covert operation (to observe it in the list). | |
+| successReputationScore failureReputationScore | map (string to int) | A list of reputation scores, that would be added after the operation was resolved with success or failure. | |
+| requires | vector::string | A list of researches, that is needed to be discovered to start the operation. | |
+| requiresBaseFunc | vector::string | A list of base functionalities, that is needed to be presented on the base to start the operation. | |
+| soldierSlots | int | Ammount of soldiers required for this covert operaation, must be > 1 | 1 |
+| optionalSoldierSlots | int | Spots for additional soldiers, that would increase operation odds. | 0 |
+| scientistSlots | int | Spots for scientists, that would increase operation odds. | 0 |
+| engineerSlots | int | Spots for engineers, that would increase operation odds. | 0 |
+| optionalSoldierEffect | int | Efficiency of adding optional soldiers. Initially, `baseChances` are lowered by  optionalSoldierSlots  *  optionalSoldierEffect * 0.9, and then we add to chances optionalSoldierSlots  *  optionalSoldierEffect. So, if the player fills all slots he or she actually gets a 10% bonus compared to `baseChances`. | 15 |
+| scientistEffect| int | Efficiency of adding optional scientists. Working in the same way, as optionalSoldierEffect.  | 10 |
+| engineerEffect| int | A chance to run the mission script. Working in the same way, as optionalSoldierEffect. | 10 |
+| baseChances| int | A value that would be used as the base value for calculating success chances for this covert operation. | 50 |
+| costs | int | Base value for the time that is needed to finish operation (in days). | 0 |
+| progressEventChance | int | A chance to spawn progress event. | |
+| trapChance | int | A chance to run battlescape game with a trap deployment. If it was critical failure of operation, chances are increased by 35%. | |
+| danger | int | A danger level of the operation. If set 0 operation is harmless, else defined how likely soldiers would be wounded or MIA on operation failure (critical failure increase harm effects). | 0 |
+| itemSpaceLimit | double | If set `-1` - operation has no limit for items size, else defines this limit. | -1 |
+| itemSpaceEffect | double | Not used currently. | |
+| requiredItems | map (string to int) | A list of items required to start covert operation (check the code for it!). | |
+| allowedArmor | vector::string | A list of allower armors (without any penalties). | |
+| armorEffect | int | A value for a penalty to operation chances for each not allowed armor. | |
+| soldierTypeEffectiveness | map (string to int) | A list of soldier types effectiveness for this operation. | |
+| specialRule |string | A special hardcoded magic values, used for processing special FtA campaign plot processing. Can process values - STR_INITIAL_REGIONAL_HQ (discovers advent HQ alien base). | |
 
 
 
 ```
-_name = node["name"].as<std::string>(_name);
+RuleCovertOperation::RuleCovertOperation(const std::string& name) : _name(name), _soldierSlots(1), _optionalSoldierSlots(0), _scientistSlots(0), _engineerSlots(0), _optionalSoldierEffect(15), _scientistEffect(10), _engineerEffect(10), _baseChances(50), _costs(0), _itemSpaceLimit(-1), _itemSpaceEffect(10), _danger(0), _trapChance(0), _armorEffect(20), _successScore(0), _failureScore(0), _progressEventChance(0), _successFunds(0), _failureFunds(0), _successMusic("GMMARS"), _failureMusic("GMLOSE"), _listOrder(0) 
+
+	_name = node["name"].as<std::string>(_name);
 	_description = node["description"].as<std::string>(_description);
 	_successBackground = node["successBackground"].as<std::string>(_successBackground);
 	_failureBackground = node["failureBackground"].as<std::string>(_failureBackground);
