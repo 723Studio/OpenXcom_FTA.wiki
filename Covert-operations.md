@@ -54,7 +54,7 @@ Covert operations mechanic development is not over, there are plans to add even 
 | specialRule |string | A special hardcoded magic strings, used for processing special FtA campaign plot processing. Can process values - STR_INITIAL_REGIONAL_HQ (discovers advent HQ alien base). | |
 
 
-### C++ code
+### C++ code rulset loader snippet
 ```
 RuleCovertOperation::RuleCovertOperation(const std::string& name) : _name(name), _soldierSlots(1), _optionalSoldierSlots(0), _scientistSlots(0), _engineerSlots(0), _optionalSoldierEffect(15), _scientistEffect(10), _engineerEffect(10), _baseChances(50), _costs(0), _itemSpaceLimit(-1), _itemSpaceEffect(10), _danger(0), _trapChance(0), _armorEffect(20), _successScore(0), _failureScore(0), _progressEventChance(0), _successFunds(0), _failureFunds(0), _successMusic("GMMARS"), _failureMusic("GMLOSE"), _listOrder(0) 
 
