@@ -56,4 +56,5 @@ en-US:
 
 ## Item properties
 `alienArtifact` - boolean, default `true`, defines does this item is counted as an alien artifact. If true, on recovery appears in debriefing log as `STR_ALIEN_ARTIFACTS_RECOVERED` (vanilla behavior), else appears as `STR_ITEMS_RECOVERED` in the log. Makes more sense dealing with earthlings =)
-`missionObjective` - boolean, default `false`. If `true` would add `STR_OBJECTIVE_SECURED` stat to debriefing log with points as its value. Would also be highlighted on battlescape: [video](https://youtu.be/EVHZ6APvNQM)
+
+`missionObjective` - boolean, default `false`. If `true` would add `STR_OBJECTIVE_SECURED` stat to debriefing log with points as its value and will be used to determinate mission results if its special type is `STR_ITEM_EXTRACTION`. Would also be highlighted on battlescape: [video](https://youtu.be/EVHZ6APvNQM)
