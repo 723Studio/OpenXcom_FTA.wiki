@@ -1,5 +1,8 @@
 In FtA I want to introduce many new mission concepts, scenarios, and mechanics to advance vanilla game experience setting new objectives to a player, inspired with modern tactic and xcom-like games. In this article all corresponded ruleset properties listed to explain how to design new types of battlescape missions, divided by sections. Unless otherwise stated all these features are available all time and **do not** require `ftaGame: true` ruleset property.
 
+## Mission Script
+`allowedProcessor` - integer, what script processor should use that script? `1` - only monthly processor (vanilla behavior), `2` - only factional processor (uses own diplomacy faction script list), `0` - both (default).
+
 ## Alien deployment
 ### Mission extended objectives
 `extendedObjectiveType` - a string that would help the game to understand addition objectives by a string key. Can take values:
