@@ -57,6 +57,8 @@ en-US:
    STR_VIP_LOST: "V.I.P. LOST" #left behind, providing -value * 2 points
 ```
 
+`altRecoveredUnit` a string with the name of another unit that should be used in recovery. This way reinforcement units are converted to normal ones. **Works with only `ftaGame: true`** (because I do not trust people).
+
 ## Item properties
 `alienArtifact` - boolean, default `false`, defines does this item is counted as an alien artifact. If true, on recovery appears in debriefing log as `STR_ALIEN_ARTIFACTS_RECOVERED` (vanilla behavior), else appears as `STR_ITEMS_RECOVERED` in the log. Makes more sense dealing with earthlings =). **only apply if FTA game is on**
 
