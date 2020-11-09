@@ -14,8 +14,8 @@ battleScripts:
       unitSide: 1
       minDifficulty: 1
       maxDifficulty: 3
-      rects:
-        - [0, 0, 4, 1]
+      groups: [3, 4]
+      spawnBlocks: ["N", W, S, E, NW, NE, SW, SE]
       unitSet: [STR_XCOM_EX_COMMANDER]
 ```
 This command would summon 1-3 hostile STR_XCOM_EX_COMMANDER, 2 times with 90% probability, from turn 4 to 6 if the difficulty is not the lowest or the highest.
