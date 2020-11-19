@@ -1,4 +1,4 @@
-At the end of each month, just like in vanilla, the game concludes player results and calculate important statistics. There are some major changes in that process if `ftaGame` property was set to a `true` state. _!IMPORTANT!_ For proper work modder should define `loyaltyRatings` property, like that
+At the end of each month, just like in vanilla, the game concludes player results and calculate important statistics. There are some major changes in that process if `ftaGame` property was set to a `true` state. **!IMPORTANT!** For proper work modder should define `loyaltyRatings` property, like that
 ```
 loyaltyRatings:
    5000: STR_L_RATING_AMAZING
