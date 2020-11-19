@@ -13,4 +13,6 @@ loyaltySettings:
   coefAlienMission: 110
   coefUfo: 70
   coefAlienBase: 65
+  noFundsPenalty: 300 #value of loyalty that would be subtracted if at the end of month funds would be lower noFundsValue
+  noFundsValue: -50000
 ```
