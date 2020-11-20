@@ -21,6 +21,7 @@ As you can see, the covert operation mechanic is rather a complex system with ma
 Covert operations mechanic development is not over, there are plans to add even more impact from soldiers stats based on my plans about the perk system. But the core of the system looks done, however, some QoL should be added for later alpha builds, as well as some deeper integration with game systems (logging of operations, end-game state statistics, etc.)
 
 ## Rulesets
+Each operation is defined in `covertOperations` section.
 | Property| Data type | Description | Default |
 | --- | --- | --- | --- |
 | name | string | Used in the system to identify covert operation | required |
