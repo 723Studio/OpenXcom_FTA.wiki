@@ -1,6 +1,8 @@
 ## Overview
 This is a new system in X-COM: From the Ashes. It represents the spirit of your troops and stuff. For Alpha 1 it has a very limited effect on the gameplay and represented as the initial release of the system, but would be much more important in the future. It is represented as an integer value stored in the save file. Every time player IS AWARE of his or her score changing and its source, loyalty is updated proportionally to the importance of the source. For instance, mission results, events, and research affect it every time, but the alien activity count only it was detected. Thus, not discovered UFO's and alien base's activity does not count. 
 
+Be aware, that those properties **are required** if `ftaGame: true` was set!
+
 Many aspects of the game are exposed to loyalty value - mission-event-arc scripts with `minLoyalty` and `maxLoyalty`. Also, it can be used for y-scripting with `battle_game.getGeoscapeGame.getLoyalty`.
 
 Every source of loyalty change has its own coefficient, so it can be set with ruleset properties:
