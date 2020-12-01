@@ -46,6 +46,14 @@ Important - changing would be done after all other checks, like fake underwater 
 
 ### Events outcome of the combat
 There are 2 weighted list properties for `successEvents` and `failureEvents` for the game to choose when the battle is over. The chosen event would be spawned (can spawn instantly in FtA or with some time delay).
+```
+  - type: STR_RESISTANCE_FARM
+    successEvents:
+      STR_INTEL_STATUS_REPORT_EVENT: 50
+      STR_INTEL_STATUS_REPORT_EVENT2: 50
+    failureEvents:
+      STR_INTEL_STATUS_REPORT_EVENT: 100
+```
  
 
 ## Unit
