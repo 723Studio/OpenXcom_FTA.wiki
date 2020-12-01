@@ -34,4 +34,4 @@ events:
 ```
 
 ## Other
-`reputationScore: ` map of string to integer values of diplomacy faction reputation score update.
+`reputationScore:` map of string to integer values of diplomacy faction reputation score update.
