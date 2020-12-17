@@ -1,7 +1,9 @@
-In FtA I want to introduce many new mission concepts, scenarios, and mechanics to advance vanilla game experience setting new objectives to a player, inspired with modern tactic and xcom-like games. In this article all corresponded ruleset properties listed to explain how to design new types of battlescape missions, divided by sections. Unless otherwise stated all these features are available all time and **do not** require `ftaGame: true` ruleset property.
+In FtA I want to introduce many new mission concepts, scenarios, and mechanics to advance the vanilla game experience setting new objectives to a player, inspired by modern tactics and xcom-like games. In this article all corresponded ruleset properties listed to explain how to design new types of battlescape missions, divided by sections. Unless otherwise stated all these features are available all time and **do not** require `ftaGame: true` ruleset property.
 
 ## Mission Script
 `allowedProcessor` - integer, what script processor should use that script? `1` - only monthly processor (vanilla behavior), `2` - only factional processor (uses own diplomacy faction script list), `0` - both (default).
+
+`spawnGap` and `randomSpawnGap` - integer values (fixed and random parts) that would be used to calculate an interval in days for this mission script would be processed. If the mission script command is presented in the `missionScriptsTimers` list in save and the value is > 0, the command would be skipped.
 
 ## Alien deployment
 ### Mission extended objectives
@@ -46,7 +48,7 @@ Important - changing would be done after all other checks, like fake underwater 
 
 ### Events outcome of the combat
 There are 2 weighted list properties for `successEvents` and `failureEvents` for the game to choose when the battle is over. The chosen event would be spawned (can spawn instantly in FtA or with some time delay).
-```
+```yml
   - type: STR_RESISTANCE_FARM
     successEvents:
       STR_INTEL_STATUS_REPORT_EVENT: 50
@@ -58,8 +60,8 @@ There are 2 weighted list properties for `successEvents` and `failureEvents` for
 
 ## Unit
 `specialObjectiveType` - a string, that represent some special rules for this unit and can take several string keys:
-* `STR_FRIENDLY_VIP` - used to summon friendly unit from an item, to make the game recover it with all info about its battlescape actions. Normally, spawned units on the player side are treated as a summons and are not recovered, for corner cases it can produce engineer, scientist, or a soldier of listed type if `civilianRecoveryType` set is spawned. With this setting, there is specific behavior for a friendly unit (controlled by the player). It can be saved if the mission is aborting like a normal soldier (if it is in starting or endpoint tiles). `civilianRecoveryType` property is also supported, but can't provide item as an alien in prison and if set to soldier type, the game generates a soldier of this type, but sets starting and current stats equal to unit's stats, and process unit as a soldier returning from the mission (with recovery time, stats and rank increase because of experience gained and mission log). Recovery is listed in debriefing separately in debriefing log with: 
- ```
+* `STR_FRIENDLY_VIP` - used to summon friendly unit from an item, to make the game recover it with all info about its battlescape actions. Normally, spawned units on the player side are treated as a summons and are not recovered, for corner cases it can produce an engineer, scientist, or a soldier of listed type if `civilianRecoveryType` set is spawned. With this setting, there is specific behavior for a friendly unit (controlled by the player). It can be saved if the mission is aborting like a normal soldier (if it is in starting or endpoint tiles). `civilianRecoveryType` property is also supported, but can't provide item as an alien in prison and if set to soldier type, the game generates a soldier of this type, but sets starting and current stats equal to unit's stats, and process unit as a soldier returning from the mission (with recovery time, stats and rank increase because of experience gained and mission log). Recovery is listed in debriefing separately in debriefing log with: 
+ ```yml
 en-US:
    STR_VIP_SAVED: "V.I.P. SAVED" #survived in mission or extracted with evacuation, providing value points
    STR_VIP_KILLED_BY_ALIENS: "V.I.P. KILLED BY ALIENS" #killed by aliens, providing -value points
