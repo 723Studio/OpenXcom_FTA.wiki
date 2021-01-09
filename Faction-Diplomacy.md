@@ -55,6 +55,8 @@ events:
       STR_RESISTANCE: 50
 ```
 
+In general mod properties (usually defined in vars.rul) added a new one `defaultFactionPowerCost` (integer, default 300000) to define base power cost for the faction power management system.
+
 ## Future plans
 There are tons of ideas about the diplomacy system, the current version of the game engine is very limited due to its pre-alpha state. As far as Alpha 1 FTA would limit the game with the first month, currently, there is no support for affecting the reputation score and reputation level. For now, the player can't change treaties, it would be possible to do from the Negotiation system. There is a rule (at least for now) that when discover faction that appears to be friendly, help treaty is signed by default, so even with alpha 1 mission generation from Resistance help treaty would be working, though, the player would not be able to cancel it with game UI (temporal solution for alpha 1). 
 There are plans to include a more complex faction trading system, with a limit of supply based on current reputation as well as adding factional modification for the entity price. This would make a breaking change the syntax for `sellingSet:` part. Any code advice or even the contribution here would be very welcome!
