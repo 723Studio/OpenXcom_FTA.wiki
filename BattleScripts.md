@@ -57,4 +57,10 @@ default:
 ## showMessage command type
 This command produce [CustomBattleMessageState](https://github.com/723Studio/OpenXcom_FTA/blob/fta/src/Battlescape/CustomBattleMessageState.cpp) to the player in battlescape. All specific properties are described inside `message` property after number (used if you want to randomize output):
 
+| Property| Data type | Description | Default |
+| --- | --- | --- | --- |
+| title | string | A title of the message | |
+| content | string | A text to display inside the body of the message | |
+| answer | string | A label on "OK" button | "STR_OK" |
+| background | string | String ID to the background message | "TAC00.SCR" |
 
