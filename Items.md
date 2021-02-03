@@ -10,3 +10,7 @@ These properties work is described [here](https://github.com/723Studio/OpenXcom_
 
 ## Cone lightning
 There is a new way to calculate lightning from the item. If it is held in hand (not in inventory or on the ground) it produces light in the cone (like flashlight should do) if it is defined as a light source properly and `coneSize` > 0.
+
+## Reputation requirements
+The items it FtA could have specific requirements for faction's reputation - `reputationRequirements` - map of strings to integer with faction name and desired reputation level.
+
