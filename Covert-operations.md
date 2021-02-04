@@ -48,11 +48,11 @@ Each operation is defined in `covertOperations` section.
 | optionalSoldierSlots | int | Spots for additional soldiers, that would increase operation odds. | 0 |
 | scientistSlots | int | Spots for scientists, that would increase operation odds. | 0 |
 | engineerSlots | int | Spots for engineers, that would increase operation odds. | 0 |
-| optionalSoldierEffect | int | Efficiency of adding optional soldiers. Initially, `baseChances` are lowered by  optionalSoldierSlots  *  optionalSoldierEffect * 0.9, and then we add to chances optionalSoldierSlots  *  optionalSoldierEffect. So, if the player fills all slots he or she actually gets a 10% bonus compared to `baseChances`. | 15 |
+| optionalSoldierEffect | int | Efficiency of adding optional soldiers. Initially, `baseChances` are lowered by  optionalSoldierSlots  *  optionalSoldierEffect * 0.9, and then we add to chances optionalSoldierSlots  *  optionalSoldierEffect. So, if the player fills all slots he or she actually gets a 10% bonus compared to `baseChances` with default value. | 15 |
 | scientistEffect| int | Efficiency of adding optional scientists. Working in the same way, as optionalSoldierEffect.  | 10 |
 | engineerEffect| int | A chance to run the mission script. Working in the same way, as optionalSoldierEffect. | 10 |
 | baseChances| int | A value that would be used as the base value for calculating success chances for this covert operation. | 50 |
-| costs | int | Base value for the time that is needed to finish operation (in days). | 0 |
+| costs | int | Base value for the time that is needed to finish operation (in hours). | 0 |
 | progressEventChance | int | A chance to spawn progress event. | 0 |
 | trapChance | int | A chance to run battlescape game with a trap deployment. If it was critical failure of operation, chances are increased by 35%. | |
 | danger | int | A danger level of the operation. If set 0 operation is harmless, else defined how likely soldiers would be wounded or MIA on operation failure (critical failure increase harm effects). | 0 |
