@@ -36,4 +36,4 @@ events:
 ## Other
 `reputationScore:` map of string to integer values of diplomacy faction reputation score update.
 
-`loyalty` - integer value that would be added to player's loyalty score after the event is finished (for FtA 0.1.8 and later).
+`loyalty` - integer value of loyalty that would be added to the player's loyalty score when this event pops up (for FtA 0.1.8 and later).
