@@ -1,2 +1,4 @@
 ## General changes
 With `ftaGame: true` the game process ongoing researchers not every day, but every hour. This means, `cost` property now means hours, not days.
+
+Also, there is a new property `hidden` (default `false`). It would tell, if this research is hidden from manual research and can't be obtained by itself, but would be discovered with special condition, like geoscape event, deployment or covert operation reward, YS effect and from any such source. It would not be shown for manual research and would not be discovered if all it met all dependencies (or have none of it). It meant to split `needItem: true` to handle it with linker and to not expand ruleset with dependency on unlockable researches.
