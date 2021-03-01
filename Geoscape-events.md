@@ -39,3 +39,6 @@ events:
 `loyalty` - integer value of loyalty that would be added to the player's loyalty score when this event pops up (for FtA 0.1.8 and later).
 
 `removedCovertOperationsList` - a vector of strings, that represent vector of covert operations, that would be removed from save's performed operations list.
+
+## Event scripts
+Event scripts are processed with Mastermind and also have `allowedProcessor`, `spawnGap` and `randomSpawnGap` properties (see [Mission Scripts additions](https://github.com/723Studio/OpenXcom_FTA/wiki/Mission-design-features#mission-script)).
