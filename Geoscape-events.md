@@ -37,3 +37,5 @@ events:
 `reputationScore:` map of string to integer values of diplomacy faction reputation score update.
 
 `loyalty` - integer value of loyalty that would be added to the player's loyalty score when this event pops up (for FtA 0.1.8 and later).
+
+`removedCovertOperationsList` - a vector of strings, that represent vector of covert operations, that would be removed from save's performed operations list.
