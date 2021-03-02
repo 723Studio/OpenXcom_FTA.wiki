@@ -19,11 +19,12 @@ Faction properties should be defined in `diplomacyFactions:` section. Its rules 
 | discoverResearch | string | Faction will be discovered after this research is discovered | |
 | discoverEvent | string | Event, that would be spawned after faction was discovered, to say hello | |
 | helpTreatyMissions | vector of strings | List of missionScripts to run when faction has help treaty | |
-| helpTreatyEvents| vector of strings | List of eventScripts to run when faction has help treaty | |
+| _helpTreatyEventScripts | vector of strings | List of eventScripts to run when faction has help treaty | |
 | genMissionFreq | integer | A chance to run the mission script | 0 |
 | genEventFreq | integer | A chance to run the event script | 0 |
-| happyEvents | vector of strings | List of events to spawn on major reputation change | |
-| angryEvents | vector of strings | List of events to spawn on major reputation change | |
+| happyEvents | vector of strings | List of geoscape events to spawn on major reputation change | |
+| angryEvents | vector of strings | List of geoscape events to spawn on major reputation change | |
+| usualEventsScripts | vector of strings | List of geoscape eventScripts that should be processed daily | |
 | factionalEvents | vector of strings | Internal factional events (not geoscape events) that would affect the faction  | |
 | sellPriceFactor | integer | Price modification | 100 |
 | buyPriceFactor| integer | Price modification | 100 |
