@@ -24,6 +24,3 @@ With it, before `STR_UFOPEDIA_DECRYPTION` research article would be discovered, 
 
 ## Items recovery on debriefing 
 `alienArtifact: true` - default value true, and then it will appear in debriefing info as `ALIEN ARTIFACTS` (vanilla behavior), but if set to `false`, it would appear as `STR_ITEMS_RECOVERED`. It is pure cometic property. 
-
-## Custom animated cutscenes
-Now it is much easier to make a new animated cutscene - if you add `customCutscene: true` the game will use .fli or .flc file defined in `cutscenes` and use background music defined in audioTracks with no extra data in frames file (like TFTD) or changes in framerate (OG). Use it only with cutscenes like one we (would) have in FtA, it does not work for original or TFTD cutscenes!
