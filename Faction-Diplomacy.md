@@ -19,7 +19,7 @@ Faction properties should be defined in `diplomacyFactions:` section. Its rules 
 | discoverResearch | string | Faction will be discovered after this research is discovered | |
 | discoverEvent | string | Event, that would be spawned after faction was discovered, to say hello | |
 | helpTreatyMissions | vector of strings | List of missionScripts to run when faction has help treaty | |
-| _helpTreatyEventScripts | vector of strings | List of eventScripts to run when faction has help treaty | |
+| helpTreatyEventScripts | vector of strings | List of eventScripts to run when faction has help treaty | |
 | genMissionFreq | integer | A chance to run the mission script | 0 |
 | genEventFreq | integer | A chance to run the event script | 0 |
 | happyEvents | vector of strings | List of geoscape events to spawn on major reputation change | |
