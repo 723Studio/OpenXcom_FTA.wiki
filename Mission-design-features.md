@@ -46,6 +46,9 @@ Two new properties to `alienDeployment` ruleset section were added:
 
 Important - changing would be done after all other checks, like fake underwater alteration, or changing because of the custom mission. Result deployment can also have an alternative with the trigger if needed even more complex solutions (such jumps are limited to 100 in reasons of keeping sanity). Can be useful if you want to find another way to assault the alien base, for example, having a better attack plan, that would place the player in better conditions (or worse) because of his or her research achievements or with hidden triggers, like arcs. 
 
+### Globe marker despawn events
+`despawnEvents` - weighted list of geoscape events that would be spawned when deployment marker would be despawned.
+
 ### Events outcome of the combat
 There are 2 weighted list properties for `successEvents` and `failureEvents` for the game to choose when the battle is over. The chosen event would be spawned (can spawn instantly in FtA or with some time delay).
 ```yml
