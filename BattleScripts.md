@@ -7,6 +7,7 @@ These properties apply to all command types:
 | --- | --- | --- | --- |
 | executionChances | integer | The probability (0-100%) that this command will be executed (or fails) | 100 |
 | executions | integer | This command will be executed multiple times with a value > 1 | 1 |
+| variable | string | Variable name to track executions of the battlescripts. | `battleScriptVariable` |
 | label | integer | A numeric label that can be used for conditional execution of commands. Please make sure that you use positive and unique labels (unique within the command). If you try using negative labels, engine will convert them to positive (abs. value) anyway. If you try using non-unique labels, you'll get undefined behavior | 0 |
 | conditionals| integer | Defines the pre-conditions for the execution of this command. For example [1, -4] means it will be executed if command with label 1 was a success and command with label 4 failed. **Note**: commands that are not yet executed are always in failed state. | 0 |
 | startTurn | integer | Turn number to start running this command | 0 |
