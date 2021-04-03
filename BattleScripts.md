@@ -5,6 +5,7 @@ This is a new game entity, representing a special command that is processing in 
 These properties apply to all command types:
 | Property| Data type | Description | Default |
 | --- | --- | --- | --- |
+| type | string | String ID for battlescript | Required |
 | executionChances | integer | The probability (0-100%) that this command will be executed (or fails) | 100 |
 | executions | integer | This command will be executed multiple times with a value > 1 | 1 |
 | variable | string | Variable name to track executions of the battlescripts. | `battleScriptVariable` |
