@@ -64,6 +64,7 @@ To hide faction-specific scripts from the player, a new ruleset entity developed
 | vigilanceChange | integer | Change of faction's vigilance because of this event | 0 |
 | fundsChange | integer | Change of faction's funds because of this event | 0 |
 | itemsToAdd | map (string to integer) | List of items to add to factional stores | |
+| staffToAdd | map (string to integer) | List of staff that would joined faction | |
 | discoveredResearches | map (string to integer) | List of researches that would be unlocked for the faction | |
 
 ## Other rulesets related to reputation mechanics:
