@@ -10,18 +10,31 @@ In FtA I want to introduce many new mission concepts, scenarios, and mechanics t
 `extendedObjectiveType` - a string that would help the game to understand addition objectives by a string key. Can take values:
 * `STR_EVACUATION` - used to better represent mission results in debriefing. If set and there was something about `STR_FRIENDLY_VIP`(see below) in recovery processing, this rule would be used to set state title:
 ```cpp
-		if (vipsSaved == 0 || (vipsSaved * 4) < vipsLost)
+	if (ruleDeploy && ruleDeploy->getExtendedObjectiveType() == "STR_EVACUATION")
+	{
+		success = true;
+		if ((vipsLost > 0 && (vipsSaved * 4) < vipsLost) || (vipsSaved == 0 && playersSurvived == 0)) // if we saved too few VIPs or if there were no VIPs and we lost all soldiers
 		{
 			_txtTitle->setText(tr("STR_EVACUATION_FAILED"));
+			success = false;
+			if (!objectiveFailedText.empty())
+			{
+				addStat(objectiveFailedText, 1, objectiveFailedScore);
+			}
 		}
-		else if (vipsLost == 0 || (vipsLost * 4) < vipsSaved)
+		else if ((vipsSaved > 0 && (vipsLost * 4) < vipsSaved) || (vipsLost == 0 && deadSoldiers == 0 && playersMIA == 0)) // if we saved enough VIPs or if there were no VIPs and we saved all soldiers
 		{
 			_txtTitle->setText(tr("STR_EVACUATION_SUCCESSFUL"));
+			if (!objectiveCompleteText.empty())
+			{
+				addStat(objectiveCompleteText, 1, objectiveCompleteScore);
+			}
 		}
-		else
+		else // any other combination
 		{
 			_txtTitle->setText(tr("STR_EVACUATION_COMPLETE"));
 		}
+	}
 ``` 
 * `STR_ITEM_EXTRACTION` - used to update debriefing title based on how many items, that are mission objectives (item ruleset property `missionObjective: true`) was recovered and compare to how many of them were spawned during the battlescape mission. This rule would be used to set state title:
 ```cpp
