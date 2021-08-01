@@ -26,4 +26,4 @@ With it, before `STR_UFOPEDIA_DECRYPTION` research article would be discovered, 
 `alienArtifact: true` - default value true, and then it will appear in debriefing info as `ALIEN ARTIFACTS` (vanilla behavior), but if set to `false`, it would appear as `STR_ITEMS_RECOVERED`. It is pure cometic property. 
 
 ## Enable\disable ironman mode 
-`ironManEnabled: true` - default value true, and then it enable turn ironman mode  
+`ironManEnabled: true` - default value true, and then it enable turn ironman mode (ftaGame must be also true to take effect)
