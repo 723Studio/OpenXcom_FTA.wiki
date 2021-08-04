@@ -77,7 +77,7 @@ events:
       STR_RESISTANCE: 50
 ```
 
-In general mod properties (usually defined in vars.rul) added a new one `defaultFactionPowerCost` (integer, default 300000) to define base power cost for the faction power management system.
+In general mod properties (usually defined in vars.rul) added a new one `defaultFactionPowerCost` (integer, default 300000) to define base power cost for the faction power management system. `reputationBreakthroughValue` defines daily reputation score value, that makes faction change their reputation level on the next day. For positive change, actual daily score is reputationBreakthroughValue * 1.2. Once happen, happy or angry events spawned.
 
 ## Future plans
 There are tons of ideas about the diplomacy system, the current version of the game engine is very limited due to its pre-alpha state. For now, the player can't change treaties, it would be possible to do from the Negotiation system. There is a rule (at least for now) that when discover faction that appears to be friendly, help treaty is signed by default, so even with alpha 1 mission generation from Resistance help treaty would be working, though, the player would not be able to cancel it with game UI (temporal solution for alpha 1). 
