@@ -36,6 +36,34 @@ In FtA I want to introduce many new mission concepts, scenarios, and mechanics t
 		}
 	}
 ``` 
+* `STR_EXTRACTION` - used for xcom agents evacuation (example - traps). Can have FTA styled VIPs and their recovery mechanic, but it does not affect on gameplay.
+```cpp
+	else if (ruleDeploy && ruleDeploy->getExtendedObjectiveType() == "STR_EXTRACTION")
+	{
+		success = true;
+		if (playersSurvived == 0)
+		{
+			_txtTitle->setText(tr("STR_EXTRACTION_FAILED"));
+			success = false;
+			if (!objectiveFailedText.empty())
+			{
+				addStat(objectiveFailedText, 1, objectiveFailedScore);
+			}
+		}
+		else if (deadSoldiers == 0 && playersMIA == 0)
+		{
+			_txtTitle->setText(tr("STR_EXTRACTION_SUCCESSFUL"));
+			if (!objectiveCompleteText.empty())
+			{
+				addStat(objectiveCompleteText, 1, objectiveCompleteScore);
+			}
+		}
+		else
+		{
+			_txtTitle->setText(tr("STR_EXTRACTION_COMPLETE"));
+		}
+	}
+```
 * `STR_ITEM_EXTRACTION` - used to update debriefing title based on how many items, that are mission objectives (item ruleset property `missionObjective: true`) was recovered and compare to how many of them were spawned during the battlescape mission. This rule would be used to set state title:
 ```cpp
 		if (_recoveredItemObjs == 0)
