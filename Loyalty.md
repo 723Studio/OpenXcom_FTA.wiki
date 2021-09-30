@@ -3,7 +3,7 @@ This is a new system in X-COM: From the Ashes. It represents the spirit of your 
 
 Be aware, that those properties **are required** if `ftaGame: true` was set!
 
-##Rulesets
+## Rulesets
 Many aspects of the game are exposed to loyalty value - mission-event-arc scripts with `minLoyalty` and `maxLoyalty`. Also, it can be used for y-scripting with `battle_game.getGeoscapeGame.getLoyalty`.
 
 Every source of loyalty change has its own coefficient, so it can be set with ruleset properties:
