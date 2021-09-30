@@ -10,3 +10,4 @@ cutscenes:
     videos:
       - Resources/Slides/intro.flc
 ```
+This feature **does not** require `ftaGame: true` in order to be enabled.
