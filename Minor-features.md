@@ -26,7 +26,7 @@ With it, before `STR_UFOPEDIA_DECRYPTION` research article would be discovered, 
 `alienArtifact: true` - default value true, and then it will appear in debriefing info as `ALIEN ARTIFACTS` (vanilla behavior), but if set to `false`, it would appear as `STR_ITEMS_RECOVERED`. It is pure cometic property. 
 
 ## Enable\disable ironman mode 
-`ironManEnabled: true` - default value true, and then it enable turn ironman mode (ftaGame must be also true to take effect)
+`ironManEnabled: true` - default value true, and then it enable turn ironman mode (`ftaGame` must be also `true` to take effect)
 
 ## Campaign lengh
-While in alpha development state, the game limits geoscape game time. Property `ftaGameLength` (default `3`) set month amount (starting from 0), after what the game would be terminated with special screen.
+While in alpha development state, the game limits geoscape game time. Property `ftaGameLength` (default `3`) set month amount (starting from 0), after what the game would be terminated with special screen. Obviously, works only when `ftaGame: true`.
