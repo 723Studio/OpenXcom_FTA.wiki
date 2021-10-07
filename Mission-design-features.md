@@ -120,8 +120,9 @@ en-US:
 
 `missionObjective` - boolean, default `false`. If `true` would add `STR_OBJECTIVE_SECURED` stat to debriefing log with points as its value and will be used to determinate mission results if its special type is `STR_ITEM_EXTRACTION`. Would also be highlighted on battlescape: [video](https://youtu.be/EVHZ6APvNQM)
 
-`criticalXCOMScore` - integer, default `2000`. Value for XCOM score after aliens would strike back with custom logic.
-
 ## Other features and mechanics
 ### Alert mechanic and stealth missions
 Once AI unit process its AI cycle (method `think()`) and have visible enemies it becomes alerted. Once enemies start their turn and some AI (Hostile) units are alerted (and also have kills, added just in case) battlescape rises its `alert` level for each unit. That alert level can be used from `SavedBattleGame`, for now they are exposed to [battleScripts](https://github.com/723Studio/OpenXcom_FTA/wiki/BattleScripts) so on next turn when battlescape become alerted it would launch scripts, that require some alert level (`spawnUnit` and `showMessage` commands). More effects and usage of alert level can be added later.
+
+### Retaliation
+`criticalXCOMScore` - integer, default `2000`. Global property, value for XCOM score after aliens would strike back with custom logic.
