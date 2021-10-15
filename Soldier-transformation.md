@@ -1,2 +1,3 @@
 `transformationTime` - an integer value that represent time (in hours) that is needed for a soldier to prepare himself to transformation. After committing transformation, soldier will get pending transformation, that is that value +-20% additional random amount. Transformation will happen after timer will reach 0. Before that soldier can't be loaded to craft, assigned to covert operation, benefit training or psi training, but can take part in base defense.
+
 `description` - string, that describes transformation. Optional, *requires* `ftaGame: true`.
