@@ -61,6 +61,8 @@ Each operation is defined in `covertOperations` section.
 | requiredItems | map (string to int) | A list of items required to start covert operation (check the code for it!). | |
 | requiredItemsEffect| int | A value for a penalty to operation chances for each missing required item. | 20 |
 | allowAllEquipment| bool | Tell the game to not apply the effects of heavy and concealed weapons for result chance. | false |
+| removeRequiredItemsOnSuccess | bool | Should we remove required items from the game on operation success? | false |
+| removeRequiredItemsOnFailure| bool | Should we remove required items from the game on operation failure? | true |
 | concealedItemsBonus| int | A value covert-only items calculation. If all items are concealed, chances are increased by `concealedItemsBonus * assignedSoldiersN`. For every heavy item `itemCatEffect = itemCatEffect - (heavy * concealedItemsBonus * 2 / assignedSoldiersN)` | 4 |
 | allowedArmor | vector::string | A list of allower armors (without any penalties). | |
 | armorEffect | int | A value for a penalty to operation chances for each not allowed armor. | 20 |
