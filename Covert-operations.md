@@ -33,6 +33,7 @@ Each operation is defined in `covertOperations` section.
 | progressEvent | string | Event, that can be spawned in process of the operation | |
 | repeatProgressEvent | bool | Can progress operation event repeat its spawning? | false |
 | successScore / failureScore | int | Score, that would be added after the operation was resolved with success or failure. On critical failure `failureScore -= 300`, counts as XCOM_GEOSCAPE for loyalty | 0 |
+| successLoyalty / failureLoyalty| int | Direct loyalty score update with hardcoded 1 coefficient, that would be added after the operation was resolved with success or failure. | 0 |
 | successFunds / failureFunds | int | Funds, that would be added after the operation was resolved with success or failure. | 0 |
 | successEveryItemList / failureEveryItemList | map (string to int) | A list of items, that would be added after the operation was resolved with success or failure. | |
 | successWeightedItemList / failureWeightedItemList | weighted list | A weighted list of items, that would be added after the operation was resolved with success or failure. | |
