@@ -19,3 +19,12 @@ loyaltySettings:
   noFundsPenalty: 300 #value of loyalty that would be subtracted if at the end of month funds would be lower noFundsValue
   noFundsValue: -50000
 ```
+
+## Gameplay
+### Loyalty rating
+Loyalty rating  is used to calculate performance bonus value, that is above 100 if rating is positive and below 100 if negative. 
+
+### Geoscape
+If positive rating, it is a chance to double work effort for hour of research and manufacture. If negative - it's a chance to scrap the progress for this hour for the project.
+
+### Battlescape
