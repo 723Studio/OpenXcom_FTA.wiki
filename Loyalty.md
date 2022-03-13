@@ -22,9 +22,13 @@ loyaltySettings:
 
 ## Gameplay
 ### Loyalty rating
-Loyalty rating  is used to calculate performance bonus value, that is above 100 if rating is positive and below 100 if negative. 
+Loyalty rating  is used to calculate performance bonus value, that is above 100 if rating is positive and below 100 if negative. Calculations are pretty complex and non-linear, here is correlation between rating and performance bonus:
 
 ### Geoscape
-If positive rating, it is a chance to double work effort for hour of research and manufacture. If negative - it's a chance to scrap the progress for this hour for the project.
+If positive rating, it is a chance equal to performance bonus to double work effort for hour of research and manufacture. If negative - it's a chance to scrap the progress for this hour for the project.
 
 ### Battlescape
+Loyalty performance bonus is used when calculating morale drop for friendly fire murder or player soldier losses. Additional morale damage is calculated with formula:
+
+```additional morale = (performance bonus - 100) / 2```
+For negative rating, it is limited by value of `-10`.
