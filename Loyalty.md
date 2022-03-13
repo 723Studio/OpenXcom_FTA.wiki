@@ -23,6 +23,8 @@ loyaltySettings:
 ## Gameplay
 ### Loyalty rating
 Loyalty rating  is used to calculate performance bonus value, that is above 100 if rating is positive and below 100 if negative. Calculations are pretty complex and non-linear, here is correlation between rating and performance bonus:
+![image](https://user-images.githubusercontent.com/45336117/158041600-9304f71e-b430-482b-9e84-63b8306bf9f7.png)
+We can see that if loyalty rating is positive, performance bonus is practically limited to 10. Negative performance has no practical limit.
 
 ### Geoscape
 If positive rating, it is a chance equal to performance bonus to double work effort for hour of research and manufacture. If negative - it's a chance to scrap the progress for this hour for the project.
