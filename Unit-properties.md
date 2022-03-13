@@ -3,3 +3,6 @@
 
 ## Mission-specific properties
 `specialObjectiveType` - string, described [here](https://github.com/723Studio/OpenXcom_FTA/wiki/Mission-design-features)
+
+#AI
+`treatedByAI` - boolean, default `false`. If set `true`, AI units target the unit, no matter its side.
