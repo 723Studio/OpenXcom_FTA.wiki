@@ -32,5 +32,13 @@ If positive rating, it is a chance equal to performance bonus to double work eff
 ### Battlescape
 Loyalty performance bonus is used when calculating morale drop for friendly fire murder or player soldier losses. Additional morale damage is calculated with formula:
 
-```additional morale = (performance bonus - 100) / 2```
+```loyaltyFactor = (performance bonus - 100) / 2```
 For negative rating, it is limited by value of `-10`.
+
+```cpp
+int modifier = murderer->getFaction() == FACTION_PLAYER ? _save->getFactionMoraleModifier(true) : 100;
+// morale loss by friendly fire
+murderer->moraleChange(-(2000 * moraleLossModifierWhenKilled / modifier / 100) + loyaltyFactor);
+// morale loss by losing a team member (not counting mind-controlled units)
+(*i)->moraleChange(-(modifier * moraleLossModifierWhenKilled * 200 * bravery / loserMod / 100 / 100) + loyaltyFactor);
+```
