@@ -12,22 +12,25 @@ Any article can have an additional description, that would help the player to ma
 Sample ruleset:
 ```
 events:
-  - name: STR_RND_STATUS_REPORT_EVENT
+  - name: STR_SNIPPET
     description: STR_RND_STATUS_REPORT_EVENT_DESCRIPTION
     customAnswers:
       0:
         title: STR_ANSWER0
-        spawnEvent: [STR_ANSWER0_EVENT]
+        spawnEvents: [STR_ANSWER0_EVENT]
         description: "STR_SOME_WISE_WORDS"
       1:
         title: STR_ANSWER1
-        spawnEvent: [STR_ANSWER1_EVENT]
+        spawnEvents: [STR_ANSWER1_EVENT]
       2:
         title: STR_ANSWER2
-        spawnEvent: [STR_ANSWER2_EVENT]
+        spawnEvents: [STR_ANSWER2_EVENT0]
+        weightedEvents: 
+          STR_ANSWER2_EVENT1: 10
+          STR_ANSWER2_EVENT2: 90
       3:
         title: STR_ANSWER3
-        spawnEvent: [STR_ANSWER3_EVENT, STR_ANSWER4_EVENT]
+        spawnEvents: [STR_ANSWER3_EVENT, STR_ANSWER4_EVENT]
     timer: 90
     timerRandom: 0
     researchList: [STR_RND_STATUS_REPORT] 
