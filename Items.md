@@ -18,3 +18,6 @@ There is a new way to calculate lightning from the item. If it is held in hand (
 ## Reputation requirements
 The items it FtA could have specific requirements for faction's reputation to buy - `reputationRequirements` - map of strings to integer with faction name and desired reputation level.
 
+## Other
+[extendedItemReloadCost](https://github.com/723Studio/OpenXcom_FTA/tree/extendedItemReloadCost) integer - updates `extendedItemReload` for weapon, `0` (default) uses `extendedItemReload` global, `1` - is true, `2` - false
+
