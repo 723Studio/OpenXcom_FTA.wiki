@@ -1,7 +1,7 @@
-In FtA I want to introduce many new mission concepts, scenarios, and mechanics to advance the vanilla game experience setting new objectives to a player, inspired by modern tactics and xcom-like games. In this article all corresponded ruleset properties listed to explain how to design new types of battlescape missions, divided by sections. Unless otherwise stated all these features are available all time and **do not** require `ftaGame: true` ruleset property.
+In FtA I want to introduce many new mission concepts, scenarios, and mechanics to advance the vanilla game experience setting new objectives to a player, inspired by modern tactics and xcom-like games. In this article, all corresponded ruleset properties listed to explain how to design new types of battlescape missions, divided by sections. Unless otherwise stated, all these features are available all time and **do not** require `ftaGame: true` ruleset property.
 
 ## Mission Script
-`allowedProcessor` - integer, what script processor should use that script? `0` - monthly processor (vanilla behavior), `1` - only factional processor (processed for each faction daily from separate factional's list), `2` - X-COM (independent daily generator, not yet implemented).
+`allowedProcessor` - integer, what script processor should use that script? `0` - monthly processor (vanilla behavior), `1` - only factional processor (processed for each faction daily from separate factional's list), `2` - X-COM (independent daily generator), `3` - specific scripts (not used in regular processing, rather used in separate mechanics, like intel project staging).
 
 `spawnGap` and `randomSpawnGap` - integer values (fixed and random parts) that would be used to calculate an interval in days for this mission script would be processed. If the mission script command is presented in the `missionScriptsTimers` list in save and the value is > 0, the command would be skipped.
 
