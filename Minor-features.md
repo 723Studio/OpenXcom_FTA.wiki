@@ -31,5 +31,5 @@ With it, before `STR_UFOPEDIA_DECRYPTION` research article would be discovered, 
 ## Campaign lengh
 While in alpha development state, the game limits geoscape game time. Property `ftaGameLength` (default `3`) set month amount (starting from 0), after what the game would be terminated with special screen. Obviously, works only when `ftaGame: true`.
 
-##Battlescape generation
+## Battlescape generation
 `randomizedItems` also can be fused with `fuseTimers` property if `ftaGame: true`.
