@@ -93,7 +93,7 @@ Two new properties to `alienDeployment` ruleset section were added:
 
 Important - changing would be done after all other checks, like fake underwater alteration, or changing because of the custom mission. Result deployment can also have an alternative with the trigger if needed even more complex solutions (such jumps are limited to 100 in reasons of keeping sanity). Can be useful if you want to find another way to assault the alien base, for example, having a better attack plan, that would place the player in better conditions (or worse) because of his or her research achievements or with hidden triggers, like arcs. 
 
-###Geoscape behavior 
+### Geoscape behavior 
 `isHiddenAlienBase` (default false) - setting true makes `AlineBase`, linked to that deployment to hide itself from any sorts of detection, except special FtA rules (see [Covert operations](https://github.com/723Studio/OpenXcom_FTA/wiki/Covert-operations)).
 
 ## Unit
