@@ -76,7 +76,11 @@ Some characteristics of a soldier have a non-linear effect on his contribution t
 In addition to the characteristic itself, for which the calculations are performed, 4 coefficients are passed to the function - a, b, c and d. Each of them is responsible for the nature of the graph of the characteristic from the result:
 ![image](https://user-images.githubusercontent.com/45336117/202900145-734c83b0-3075-4fa7-a3ba-9d40282b7948.png)
 a - shifts the inflection of the graph to the right
+
 b - the slope of the inflection
+
 c - limits values from above
+
 d - initial value of the function at 0
+
 https://docs.google.com/spreadsheets/d/1zKO1rI2bdYjnB7RuCmcYUNbm2wQ8g0_5ktUrCKcg9FU/edit?usp=sharing
