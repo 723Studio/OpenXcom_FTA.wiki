@@ -1,0 +1,6 @@
+In FtA 1.0 new overhaul mechanic introduced - soldier roles. In order to keep backwards capability, it is only working with `ftaGame: true`. If this trigger is not enabled, all soldiers have soldierRole: 0 (ROLE_SOLDIER) to keep things vanilla-like.
+There are 5 roles:
+`enum SoldierRole : int { ROLE_SOLDIER = 0, ROLE_PILOT = 1, ROLE_AGENT = 2, ROLE_SCIENTIST = 3, ROLE_ENGINEER = 4};`
+Each role has own stats and assigned mechanics. This replaces vanilla engineers and scientists, their code is still in game but does not affect FtA gameplay. Technically, new engineers and scientists are `Soldier`-class entity and can do everything, that can do vanilla soldier, like taking part in battlescape mission. Even more - player would be motivated in doing so, as some non-combat stats and roles are used in new battlescape mechanics (hacking and sampling). All roles have all stats and they can multiclass roles. Each soldier has experience in particular role and gather experience by performing corresponding activity (vanilla promotion code was overhauled with new promoting system), but to reach level 1 in a new role soldier must accomplish specific actions (like taking part in SoldierTransformation). By default all soldiers will have rank 1 in a single role, but some story lore heroes will be multiclass by default. 
+
+New stats are:
