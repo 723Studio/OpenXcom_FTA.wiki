@@ -34,7 +34,7 @@ pilotTrackingRange: 50
 
 # Agents
 * stealth - have great effect on some covert ops (new property `categories: []` added to `covertOperations` to handle this) - investigation and infiltration, and also have some minor effect on battlescape visibility
-* perseption same as above, counters stealth on battlescape. Invetigation PoI feature is planned, where it will be used too.
+* perseption - same as above, counters stealth on battlescape. Invetigation PoI feature is planned, where it will be used too.
 * charisma - used for some covert ops (negotiation) and with prisoner recruiting (see below)
 * investigation - main stat for intel projects (see below) and investigation covert operation.
 * deception - helps in deception-type covert operations and slightly help with all prisoner actions.
