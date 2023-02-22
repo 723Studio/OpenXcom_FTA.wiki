@@ -22,6 +22,16 @@ beams, synaptic, gravity are not yet implemented, mean to serve for energy beams
 
 Pilots are also affected by bravery, on low craft hp pilot can panic - https://youtu.be/2Kry_pxiOAo
 
+## Global variables
+Works very same as similar stats in OXCE, but for tactics and tracking.
+```yml
+pilotTacticsZeroPoint: 20
+pilotTacticsRange: 20
+pilotTrackingZeroPoint: 40
+pilotTrackingRange: 50
+```
+`maneuvering` uses reaction parameters, `missiles` and `dogfight` use firing stats for range and zero point values.
+
 # Agents
 stealth - have great effect on some covert ops (new property `categories: []` added to `covertOperations` to handle this) - investigation and infiltration, and also have some minor effect on battlescape visibility
 perseption same as above, counters stealth on battlescape. Invetigation PoI feature is planned, where it will be used too.
@@ -53,14 +63,3 @@ requiredResearch - string - require this research
 disabledByResearch - string - require not to have this research
 eventScripts - scripts processed on this stage roll
 spawnMission - spawns alien mi
-
-## Global variables
-### Piloting
-Works very same as similar stats in OXCE, but for tactics and tracking.
-```yml
-pilotTacticsZeroPoint: 20
-pilotTacticsRange: 20
-pilotTrackingZeroPoint: 40
-pilotTrackingRange: 50
-```
-`maneuvering` uses reaction parameters, `missiles` and `dogfight` use firing stats for range and zero point values.
