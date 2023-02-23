@@ -2,7 +2,7 @@ In FtA 1.0 new overhaul mechanic introduced - soldier roles. In order to keep ba
 
 There are 5 roles:
 `enum SoldierRole : int { ROLE_SOLDIER = 0, ROLE_PILOT = 1, ROLE_AGENT = 2, ROLE_SCIENTIST = 3, ROLE_ENGINEER = 4};`
-Each role has own stats and assigned mechanics. This replaces vanilla engineers and scientists, their code is still in game but does not affect FtA gameplay. Technically, new engineers and scientists are `Soldier`-class entity and can do everything, that can do vanilla soldier, like taking part in battlescape mission. Even more - player would be motivated in doing so, as some non-combat stats and roles are used in new battlescape mechanics (hacking and sampling). All roles have all stats and they can multiclass roles. Each soldier has experience in particular role and gather experience by performing corresponding activity (vanilla promotion code was overhauled with new promoting system), but to reach level 1 in a new role soldier must accomplish specific actions (like taking part in SoldierTransformation). By default, all soldiers will have rank 1 in a single role, but some story lore heroes will be multiclass at start. 
+Each role has own stats and assigned mechanics. This replaces vanilla engineers and scientists, their code is still in game but does not affect FtA gameplay. Technically, new engineers and scientists are `Soldier`-class entity and can do everything, that can do vanilla soldier, like taking part in battlescape mission. Even more - player would be motivated in doing so, as some non-combat stats and roles are used in new battlescape mechanics (hacking and sampling). All roles have all stats and they can multiclass roles. Each soldier has experience in particular role and gather experience by performing corresponding activity (vanilla promotion code was overhauled with new promoting system), but to reach level 1 in a new role soldier must accomplish specific actions (like taking part in `SoldierTransformation`). By default, all soldiers will have rank 1 in a single role, but some story lore heroes will be multiclass at start. 
 
 So, new stats are:
 ```
@@ -40,7 +40,7 @@ pilotTrackingRange: 50
 * deception - helps in deception-type covert operations and slightly help with all prisoner actions.
 * interrogation - main stat for prisoner interrogations and also used in investigation and infiltration covert ops
 
-Intel projects
+## Intel projects
 Once unlocked with research, the player will be informed about an option to contribute in some intel project with new mechanic, accessible from base view. Once unlocked with research trigger, agents can be assigned to the project. 
 
 `intelligence:`
@@ -62,5 +62,108 @@ Once project contribution (`spent`) reaches above the `cost` + `costIncrease` * 
 * requireRolls - int - how many rolls required before this stage will appear.
 * requiredResearch - string - require this research
 * disabledByResearch - string - require not to have this research
-* eventScripts - scripts processed on this stage roll
-* spawnMission - spawns alien mi
+* eventScripts - event scripts processed on this stage roll (all scripts are `SCRIPT_XCOM` so use `allowedProcessor: 3` for them to isolate from other script runners).
+* spawnMission - spawns alien mission
+* finalStage - bool, if true, after this stage the project will be finished.
+Intelligence project ruleset can look like that:
+```
+intelligence:
+  - name: STR_UFO_TRACKING
+    description: STR_UFO_TRACKING_DESCRIPTION
+    cost: 1000
+    costIncrease: 2
+    requiredResearch: STR_LOG1
+    specialRule: 1 #INTEL_NONE = 0, INTEL_UFO_TRACKING = 1, INTEL_COVERT_OPERATIONS = 2, INTEL_DEPLOYMENT_HINTS = 3
+    stats:
+      data: 40
+      computers: 70
+      xenolinguistics: 60
+      alienTech: 40
+      investigation: 80
+    listOrder: 100
+    stages:
+      - stageName: testName
+        odds: 5
+        requireRolls: 1
+        requiredResearch: STR_LOG1
+        disabledByResearch: STR_TROLLIUM
+        requiresBaseFunc: [HQ]
+        eventScripts: [testScript]
+        spawnMission: STR_TEST_MISSTION
+        finalStage: false
+```
+All changes in the project (becoming available, finishing) are reported with new geoscape states.
+
+Feature plans: based on gameplay testing, add support of base functions, intel slots based on facility properties, possibly add more geoscape gameplay with stage rolling.
+
+## Base prisoners
+In vanilla, once you capture a live alien it is transformed to an item with the same name and just s single property, saying it has to consume alien containment space. In OXCE we can define type of containment (like monsters/humans/aliens). Then the player research this new item pretty much like he or she researches any other alien artifact in the game; all initial unit's properties are lost.
+In FTA new entity introduced:
+```
+prisoners:
+  - type: STR_MIB_AGENT
+    startingCooperation: -50
+    damageOverTime: 3
+    interrogation:
+      unlockResearches: [STR_TROLLIUM, STR_TROLLIUM]
+      #requiredResearch: STR_TROLLIUM
+      diesAfter: true
+      baseResistance: 100
+    recruiting:
+      requiredResearch: STR_TROLLIUM
+      spawnedSoldierRule: STR_SOLDIER
+      difficulty: 100
+      spawnEvent: STR_
+    torture:
+      difficulty: 100
+      loyaltyChange: 5
+      moraleChange: 10
+      cooperationChange: 30
+      spawnEvent: STR_
+      eventChance: 30
+    contain:
+      requiredResearch: STR_TROLLIUM
+      funds: -800
+      cooperationChange: 5
+```
+It is linked to the unit with its property `prisoner: STR_MIB_AGENT`. Once the battle is over, if the battle unit was captured (with using vanilla logic) if `prisoner` specified, instead of making an item-like prisoner, `BasePrisoner` created instead, using rules, provided above. The player can access to the list of base prisoners by clicking on prison facility tile or through Intelligence window. Each `BasePrisoner` stores these properties:
+```
+      - id: VFX8UE8K
+        type: STR_MIB_AGENT
+        name: M.I.B. Agent
+        state: 2
+        soldierId: -1
+        health: 23
+        faction: 1
+        stats:
+          tu: 66
+          stamina: 89
+          health: 38
+          bravery: 100
+          reactions: 50
+          #ETC.
+        intelligence: 4
+        aggression: 3
+        morale: 100
+        cooperation: -300
+        interrogationProgress: 0
+        recruitingProgress: 0
+        armor: STR_MIB_AGENT_ARMOR
+```
+There are 5 possible states for the prisoner, 4 of them can be assigned by the player, 5th (None) is assigned if forced to (see below). State of the prisoner can be changed with:
+![image](https://user-images.githubusercontent.com/45336117/220871540-88117b44-bdaf-461c-99e7-2d17ecffcc7b.png)
+`interrogation`, `recruiting `and `contain` states can be locked under `requiredResearch` rule. By default, prisoner is forced to `contain` state (if available), else will be `none`. If the state is `none` and `damageOverTime` > 0, `health` will be dropping every day. Once `health <= 0`, a prisoner dies.
+Once a state (other than `contain`) is selected and agent assigned to the prisoner, different mechanics (`interrogation`, `recruiting` or `torture`) applies every day. Containing can consume funds (also every day). Details of this new mechanics are not meant to be described here, although player guides appreciated.
+
+# Scientist
+The process of the researching was overhauled (if `ftaGame: true`), every project now has own `stats`. Project's stats are compared to every assigned scietist's stats, like:
+```cpp
+if (projStats.physics > 0)
+{
+	statEffort = stats->physics;
+	soldierEffort += statEffort / projStats.physics;
+	if (stats->physics < caps.physics && RNG::generate(0, caps.physics) > stats->physics && RNG::percent(factor) && RNG::percent(s.second))
+		s.first->getResearchExperience()->physics++;
+	statsN++;
+}
+```
