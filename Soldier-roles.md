@@ -215,5 +215,6 @@ As usual, working team can be altered at any point
 
 # Base management
 All game systems were adjusted to work with this overhaul:
+
 ![image](https://user-images.githubusercontent.com/45336117/221361813-ca225c0a-8e29-48c1-b02c-71f4c4cacc68.png)
 
