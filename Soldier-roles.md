@@ -1,3 +1,4 @@
+# Overview
 In FtA 1.0 new overhaul mechanic introduced - soldier roles. In order to keep backwards capability, it is only working with `ftaGame: true`. If this trigger is not enabled, all soldiers have soldierRole: 0 (ROLE_SOLDIER) to keep things vanilla-like.
 
 There are 5 roles:
