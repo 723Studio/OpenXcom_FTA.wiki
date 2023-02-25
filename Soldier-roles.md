@@ -171,7 +171,9 @@ if (projStats.physics > 0)
 	statsN++;
 }
 ```
-Stats `physics`, `chemistry`, `biology`, `data`, `computers`, `tactics`, `materials`, `designing`, `psionics` and `xenolinguistics` are taken into account if the project's stat requirement is > 0 (it is shown as projects' category, sorted by the value). `insight` is a special stat, it can't be trained as usual and add's random addition to hourly progress:
+Stats `physics`, `chemistry`, `biology`, `data`, `computers`, `tactics`, `materials`, `designing`, `psionics` and `xenolinguistics` are taken into account if the project's stat requirement is > 0 (it is shown as projects' category, sorted by the value). `biology` is also used in [sampling](https://github.com/723Studio/OpenXcom_FTA/wiki/Battle-objects-interaction#sampling) mechanic.
+
+`insight` is a special stat, it can't be trained as usual and add's random addition to hourly progress:
 ```cpp
 double insightBonus = RNG::generate(0, stats->insight);
 soldierEffort += insightBonus / 20;
@@ -194,7 +196,9 @@ Project's team can be changed any moment with:
 ![image](https://user-images.githubusercontent.com/45336117/221357584-4165b781-3ac0-4544-b14f-e31e0310a3c0.png)
 
 # Engineer
-Works pretty much similar as scinece. Stats `weaponry`, `explosives`, `microelectronics`, `metallurgy`, `hacking`, `processing`, `alienTech` and `reverseEngineering` directly connected to project's stats to calculate hourly progress and experience. Required skills are shown on production start window:
+Works pretty much similar as scinece. Stats `weaponry`, `explosives`, `microelectronics`, `metallurgy`, `hacking`, `processing`, `alienTech` and `reverseEngineering` directly connected to project's stats to calculate hourly progress and experience. `hacking` is also used in [hacking](https://github.com/723Studio/OpenXcom_FTA/wiki/Battle-objects-interaction#hacking) mechanic.
+
+Required skills are shown on production start window:
 ![image](https://user-images.githubusercontent.com/45336117/221363165-4060cad6-8222-4e8a-b2aa-4528f95802c3.png)
 and also when assigning engineers:
 ![image](https://user-images.githubusercontent.com/45336117/221363191-73fbe83e-52cd-48de-84a6-2cddff12d4a3.png)
