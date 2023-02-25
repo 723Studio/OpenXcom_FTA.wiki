@@ -190,21 +190,28 @@ Project's team can be changed any moment with:
 ![image](https://user-images.githubusercontent.com/45336117/221357584-4165b781-3ac0-4544-b14f-e31e0310a3c0.png)
 
 # Engineer
-Works pretty much similar as scinece. Stats `weaponry`, `explosives`, `microelectronics`, `metallurgy`, `hacking`, `processing`, `alienTech` and `reverseEngineering` directly connected to project's stats to calculate hourly progress and experience. 
-
-diligence 
+Works pretty much similar as scinece. Stats `weaponry`, `explosives`, `microelectronics`, `metallurgy`, `hacking`, `processing`, `alienTech` and `reverseEngineering` directly connected to project's stats to calculate hourly progress and experience. Required skills are shown on production start window:
+![image](https://user-images.githubusercontent.com/45336117/221363165-4060cad6-8222-4e8a-b2aa-4528f95802c3.png)
+and also when assigning engineers:
+![image](https://user-images.githubusercontent.com/45336117/221363191-73fbe83e-52cd-48de-84a6-2cddff12d4a3.png)
+Working team can be changed in any moment:
+![image](https://user-images.githubusercontent.com/45336117/221363230-34ea6c90-4612-4eb4-a42e-a07ade1f87a4.png)
+`diligence` affect engineers productivity with non-linear formula (see below), can't grow with usual ways.
 ```cpp
 int diligence = stats->diligence;
 double deliganceFactor = 0.5;
 if (diligence > 10 && !_facility)
 	deliganceFactor = -0.5 + 0.434 * std::log(std::fabs(diligence));
+soldierEffort *= deliganceFactor;
 ```
+`efficiency` reduces resources consumption for the production (works as refunding).
 
-
-`efficiency`
-
-`construction` and
-
+`construction` works in a very own way - once the player chooses tile for the facility construction, he or she can choose engineers to work on it.
+![image](https://user-images.githubusercontent.com/45336117/221363276-d3d01112-3cc5-488d-837c-400b37cd6c77.png)
+It will be listed then together with other projects:
+![image](https://user-images.githubusercontent.com/45336117/221363417-9f9aeaf5-7b7b-434f-ad8b-eb87cf922d84.png)
+As usual, working team can be altered at any point
+![image](https://user-images.githubusercontent.com/45336117/221363450-c94f685d-5d67-4ddd-95a4-c79dd5dda7c3.png)
 
 # Base management
 All game systems were adjusted to work with this overhaul:
