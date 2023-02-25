@@ -19,4 +19,15 @@ objects:
 * spawnedItem - string - this item will be spawned in object's tile after successful sampling (does not work for hacking).
 * spawnedEvents - vector of strings, geoscape events, that will be spawned after the object was successfully hacked or sampled.
 
-Ba
+Battle objects can be placed on a map (ufo, craft or terrain block) just like items with:
+```yml
+      mapBlocks:
+        - name: UFO_110
+          width: 10
+          length: 10
+          objects: #TODO - test data!
+            STR_CATTLE_SAMPLING_SITE:
+              - [5, 5, 0]
+```
+Once placed, it is linked to the tile in the same position. It has no own visual representation, so some MCD object should be placed to highlight it. If the MCD object in the linked tile was destroyed, `BattleObject` is removed from the game.
+Valid hacking targets are shown as new type of target with gray color (defined in  
