@@ -30,4 +30,11 @@ Battle objects can be placed on a map (ufo, craft or terrain block) just like it
               - [5, 5, 0]
 ```
 Once placed, it is linked to the tile in the same position. It has no own visual representation, so some MCD object should be placed to highlight it. If the MCD object in the linked tile was destroyed, `BattleObject` is removed from the game.
-Valid hacking targets are shown as new type of target with gray color (defined in  
+Valid visible hacking targets are shown as new type of target with gray color, visible sampling targets highlighted with blue arrow.
+
+# Hacking
+## Overview
+
+## New rules
+
+# Sampling
