@@ -11,7 +11,8 @@ stealth, perseption, charisma, investigation, deception, interrogation; //agents
 physics, chemistry, biology, insight, data, computers, tactics, materials, designing, psionics, xenolinguistics, //scientist
 weaponry, explosives, efficiency, microelectronics, metallurgy, processing, hacking, construction, diligence, alienTech, reverseEngineering, //engineers
 ```
-
+A lot of back-end development has to be done to implement this base personnel feature to work with all other game systems and handle current soldier's activity:
+![image](https://user-images.githubusercontent.com/45336117/221360885-1e073756-76fd-40b2-8039-86bcf5b99f7a.png)
 # Pilots
 * maneuvering - increase chance to evade incoming fire in dogfight
 * missiles - increase chance to hit with missiles in dogfight (new property `projectileSubType` for `craftWeapons` added, 1 - is for missiles)`
@@ -31,7 +32,6 @@ pilotTrackingZeroPoint: 40
 pilotTrackingRange: 50
 ```
 `maneuvering` uses reaction parameters, `missiles` and `dogfight` use firing stats for range and zero point values.
-
 # Agents
 * stealth - have great effect on some covert ops (new property `categories: []` added to `covertOperations` to handle this) - investigation and infiltration, and also have some minor effect on battlescape visibility
 * perseption - same as above, counters stealth on battlescape. Invetigation PoI feature is planned, where it will be used too.
@@ -39,10 +39,9 @@ pilotTrackingRange: 50
 * investigation - main stat for intel projects (see below) and investigation covert operation.
 * deception - helps in deception-type covert operations and slightly help with all prisoner actions.
 * interrogation - main stat for prisoner interrogations and also used in investigation and infiltration covert ops
-
 ## Intel projects
 Once unlocked with research, the player will be informed about an option to contribute in some intel project with new mechanic, accessible from base view. Once unlocked with research trigger, agents can be assigned to the project. 
-
+![image](https://user-images.githubusercontent.com/45336117/221356812-44f32b0b-0ee9-4caf-971f-afd7d467bfe0.png)
 `intelligence:`
 * name - string - required
 * description - string
@@ -95,7 +94,6 @@ intelligence:
 All changes in the project (becoming available, finishing) are reported with new geoscape states.
 
 Feature plans: based on gameplay testing, add support of base functions, intel slots based on facility properties, possibly add more geoscape gameplay with stage rolling.
-
 ## Base prisoners
 In vanilla, once you capture a live alien it is transformed to an item with the same name and just s single property, saying it has to consume alien containment space. In OXCE we can define type of containment (like monsters/humans/aliens). Then the player research this new item pretty much like he or she researches any other alien artifact in the game; all initial unit's properties are lost.
 In FTA new entity introduced:
@@ -154,9 +152,11 @@ There are 5 possible states for the prisoner, 4 of them can be assigned by the p
 ![image](https://user-images.githubusercontent.com/45336117/220871540-88117b44-bdaf-461c-99e7-2d17ecffcc7b.png)
 `interrogation`, `recruiting `and `contain` states can be locked under `requiredResearch` rule. By default, prisoner is forced to `contain` state (if available), else will be `none`. If the state is `none` and `damageOverTime` > 0, `health` will be dropping every day. Once `health <= 0`, a prisoner dies.
 Once a state (other than `contain`) is selected and agent assigned to the prisoner, different mechanics (`interrogation`, `recruiting` or `torture`) applies every day. Containing can consume funds (also every day). Details of this new mechanics are not meant to be described here, although player guides appreciated.
-
 # Scientist
-The process of the researching was overhauled (if `ftaGame: true`), every project now has own `stats`. Project's stats are compared to every assigned scietist's stats, like:
+The process of the researching was overhauled (if `ftaGame: true`), every project now has own `stats`.
+All FtA research projects will have stats requirement to progress:
+![image](https://user-images.githubusercontent.com/45336117/221356933-ababd966-9e28-4e31-9be5-4acc1832229f.png)
+Project's stats are compared to every assigned scietist's stats to calculate hourly progress and experience, like:
 ```cpp
 if (projStats.physics > 0)
 {
@@ -167,3 +167,46 @@ if (projStats.physics > 0)
 	statsN++;
 }
 ```
+Stats `physics`, `chemistry`, `biology`, `data`, `computers`, `tactics`, `materials`, `designing`, `psionics` and `xenolinguistics` are taken into account if the project's stat requirement is > 0 (it is shown as projects' category, sorted by the value). `insight` is a special stat, it can't be trained as usual and add's random addition to hourly progress:
+```cpp
+double insightBonus = RNG::generate(0, stats->insight);
+soldierEffort += insightBonus / 20;
+```
+The more scientists you add to the project, the less effective they are working
+```cpp
+	// If one woman can carry a baby in nine months, nine women can't do it in a month...
+	if (assignedScientists.size() > 1)
+		effort *= (100 - 19 * log(assignedScientists.size())) / 100;
+```
+Additional feedback here is welcome, like taking ranks into account. For example, assigned high ranked scientist to a team of rookies would provide extra team-leading bonus...
+
+This all means the player will have to care picking scientists for the project, not just RMB 200 brainers:
+![image](https://user-images.githubusercontent.com/45336117/221357427-b60e476b-1a1f-4465-b282-0f0fec490d17.png)
+
+With disabling OXCE's Tech tree, there would be another way to get info about the project with:
+![image](https://user-images.githubusercontent.com/45336117/221357547-74873144-2fb5-47a8-9537-9932a9cd6c34.png)
+
+Project's team can be changed any moment with:
+![image](https://user-images.githubusercontent.com/45336117/221357584-4165b781-3ac0-4544-b14f-e31e0310a3c0.png)
+
+# Engineer
+Works pretty much similar as scinece. Stats `weaponry`, `explosives`, `microelectronics`, `metallurgy`, `hacking`, `processing`, `alienTech` and `reverseEngineering` directly connected to project's stats to calculate hourly progress and experience. 
+
+diligence 
+```cpp
+int diligence = stats->diligence;
+double deliganceFactor = 0.5;
+if (diligence > 10 && !_facility)
+	deliganceFactor = -0.5 + 0.434 * std::log(std::fabs(diligence));
+```
+
+
+`efficiency`
+
+`construction` and
+
+
+# Base management
+All game systems were adjusted to work with this overhaul:
+![image](https://user-images.githubusercontent.com/45336117/221361813-ca225c0a-8e29-48c1-b02c-71f4c4cacc68.png)
+
