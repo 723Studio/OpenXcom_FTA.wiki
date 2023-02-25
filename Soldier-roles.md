@@ -22,6 +22,10 @@ A lot of back-end development has to be done to implement this base personnel fe
 * beams, synaptic, gravity are not yet implemented, mean to serve for energy beams accuracy, operating crafts with alien navigation and alien propuslion systems. Lock on start.
 
 Pilots are also affected by bravery, on low craft hp pilot can panic - https://youtu.be/2Kry_pxiOAo
+Gloabal variables for dogfight mechanics added together with existing:
+```
+_pilotAccuracyZeroPoint(55), _pilotAccuracyRange(40), _pilotReactionsZeroPoint(55), _pilotReactionsRange(60), _pilotCooperationZeroPoint(20), _pilotCooperationRange(20), _pilotTrackingZeroPoint(40), _pilotTrackingRange(50)
+```
 
 ## Global variables
 Works very same as similar stats in OXCE, but for tactics and tracking.
