@@ -32,6 +32,6 @@ Initial public release
 * Intelligence fixes
 * Hacking process can spawn geoscape events
 
-## 1.0.1
+## 1.0.2
 * Successful hacking now provide additional hacking stat experience.
 * Fix spawning soldiers for explosions after briefing.
