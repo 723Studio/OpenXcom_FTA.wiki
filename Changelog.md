@@ -31,3 +31,6 @@ Initial public release
 ## 1.0.1
 * Intelligence fixes
 * Hacking process can spawn geoscape events
+
+## 1.0.1
+* Successful hacking now provide additional hacking stat experience.
