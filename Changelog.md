@@ -19,6 +19,7 @@ Initial public release
 * Manufacturing rework
 * Facility construction rework
 * Radar detection rework
+* Covert operations rework
 * Hacking battlescape mechanic introduced
 * Sampling battlescape mechanic introduced
 * Base prisoners geoscape mechanic introduced
