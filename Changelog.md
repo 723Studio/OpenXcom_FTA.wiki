@@ -34,3 +34,4 @@ Initial public release
 
 ## 1.0.1
 * Successful hacking now provide additional hacking stat experience.
+* Fix spawning soldiers for explosions after briefing.
