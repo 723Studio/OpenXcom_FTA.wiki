@@ -33,3 +33,17 @@ While in alpha development state, the game limits geoscape game time. Property `
 
 ## Battlescape generation
 `randomizedItems` also can be fused with `fuseTimers` property if `ftaGame: true`.
+
+## Alien Race type
+Since alien races in FtA are not only used for only aliens, new property `raceType` (integer) added. It is defined with `enum RaceType { RACE_TYPE_MIXED = -1, RACE_TYPE_ALIEN = 0, RACE_TYPE_HUMAN = 1, RACE_TYPE_MONSTER = 2 };` and used in Debriefing to describe if we capture/kill alien, human or monster.
+```yml
+  STR_ALIEN_CORPSES_RECOVERED: "ALIEN CORPSES RECOVERED"
+  STR_MONSTER_CORPSES_RECOVERED: "MONSTER CORPSES RECOVERED"
+  STR_ENEMY_CORPSES_RECOVERED: "ENEMY CORPSES RECOVERED"
+  STR_LIVE_ALIENS_RECOVERED: "LIVE ALIENS RECOVERED"
+  STR_LIVE_MONSTERS_RECOVERED: "LIVE MONSTERS RECOVERED"
+  STR_LIVE_ENEMIES_RECOVERED: "LIVE ENEMIES RECOVERED"
+  STR_LIVE_ALIENS_SURRENDERED: "LIVE ALIENS SURRENDERED"
+  STR_LIVE_MONSTERS_SURRENDERED: "LIVE MONSTERS SURRENDERED"
+  STR_LIVE_ENEMIES_SURRENDERED: "LIVE ENEMIES SURRENDERED"
+```
