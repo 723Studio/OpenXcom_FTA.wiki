@@ -26,6 +26,7 @@ Initial public release
 * Intelligence geoscape mechanic introduced
 * New personnel hiring process
 * New logic to allow spawning geoscape soldiers in the process of ongoing battlescape game
+* [Alien raceType](https://github.com/723Studio/OpenXcom_FTA/wiki/Minor-features#alien-race-type) cosmetic feature added
 * bug fixes
 
 ## 1.0.1
