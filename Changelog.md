@@ -35,3 +35,6 @@ Initial public release
 ## 1.0.2
 * Successful hacking now provide additional hacking stat experience.
 * Fix spawning soldiers for explosions after briefing.
+
+## 1.0.3
+* `eventWeights` property support for prisoners and battleObjects
