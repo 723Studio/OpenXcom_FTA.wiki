@@ -38,4 +38,6 @@ Initial public release
 
 ## 1.0.3
 * `eventWeights` property support for prisoners and battleObjects
-* Fixed roles saving bug for BattleUnit, roles can be saved through BasePrisoner to recruited Soldier.
+* Fixed roles saving bug for BattleUnit, roles can be saved through BasePrisoner to recruited Soldier
+* ROLE_NONE for civilian reqruits
+* `forbiddentRole` for `soldierTransformation`
