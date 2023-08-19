@@ -95,6 +95,7 @@ Important - changing would be done after all other checks, like fake underwater 
 
 ### Geoscape behavior 
 `isHiddenAlienBase` (default false) - setting true makes `AlineBase`, linked to that deployment to hide itself from any sorts of detection, except special FtA rules (see [Covert operations](https://github.com/723Studio/OpenXcom_FTA/wiki/Covert-operations)).
+
 `isHiddentXcomBase` (default false) - setting true will say the game to spawn the base from `hiddenBase` data (defined in a same way as `startingBase`) and `craft` and `alienDeployment` data (both must be present) - coordinates from the `craft` current location and the name from `alienDeployment`.
 
 ## Unit
