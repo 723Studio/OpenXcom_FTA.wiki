@@ -1,6 +1,6 @@
 ## Description
 There is a brand new mechanics in FtA engine, specified with entities in `intelligence` section. All related systems will work only if `ftaGame: true`.
-![image](https://github.com/723Studio/OpenXcom_FTA/assets/45336117/94a0ceb4-de9d-46d1-b97e-e4a2d5d6fb06)
+![image](https://github.com/723Studio/OpenXcom_FTA/assets/45336117/6bf5e021-769b-41a3-97fb-1902bdde5d09)
 
 ## Ruleset
 Example of the ruleset
