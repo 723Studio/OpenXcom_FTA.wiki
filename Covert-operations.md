@@ -35,7 +35,7 @@ Each operation is defined in `covertOperations` section.
 | successScore / failureScore | int | Score, that would be added after the operation was resolved with success or failure. On critical failure `failureScore -= 300`, counts as XCOM_GEOSCAPE for loyalty | 0 |
 | successLoyalty / failureLoyalty| int | Direct loyalty score update with hardcoded 1 coefficient, that would be added after the operation was resolved with success or failure. | 0 |
 | successFunds / failureFunds | int | Funds, that would be added after the operation was resolved with success or failure. | 0 |
-| successEveryItemList / failureEveryItemList | map (string to int) | A list of items, that would be added after the operation was resolved with success or failure. | |
+| successItemsNames / failureItemNames | vector<pair<int, map<string, int> | A list of items with weights and number, that would be added after the operation was resolved with success or failure. Works like `randomProducedItems` (see [OXCE reference](https://www.ufopaedia.org/index.php/Ruleset_Reference_Nightly_(OpenXcom)#Manufacture)) | |
 | successWeightedItemList / failureWeightedItemList | weighted list | A weighted list of items, that would be added after the operation was resolved with success or failure. | |
 | successResearchList / failureResearchList | vector::string | A list of researches, that would be added after the operation was resolved with success or failure. | |
 | successMissions / failureMissions | weighted list | A weighted list of missions, that would be used to generate alien mission after the operation was resolved with success or failure. | |
