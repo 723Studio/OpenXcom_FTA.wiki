@@ -45,6 +45,7 @@ In FtA I want to introduce many new mission concepts, scenarios, and mechanics t
 			}
 		}
 ``` 
+When generating units from items with `spawnSoldier` or from covert operation with `addSoldiers`, or if the unit is marked with `specialObjective: 1`, the unit will be considered as VIP to count towards `vipsSaved` and `vipsLost`.
 * 2 #OBJECTIVE_ITEM_EXTRACTION - used to update debriefing title based on how many items, that are mission objectives (item ruleset property `missionObjective: true`) was recovered and compare to how many of them were spawned during the battlescape mission. This rule would be used to set state title:
 ```cpp
 		else if (_ruleDeploy->getExtendedObjectiveType() == OBJECTIVE_ITEM_EXTRACTION)
