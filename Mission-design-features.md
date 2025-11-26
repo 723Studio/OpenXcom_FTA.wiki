@@ -8,65 +8,46 @@ In FtA I want to introduce many new mission concepts, scenarios, and mechanics t
 ## Alien deployment
 ### Mission extended objectives
 `extendedObjectiveType` - a string that would help the game to understand addition objectives by a string key. Can take values:
-* `STR_EVACUATION` - used to better represent mission results in debriefing. If set and there was something about `STR_FRIENDLY_VIP`(see below) in recovery processing, this rule would be used to set state title:
+* 1 #OBJECTIVE_EVACUATION - used to better represent mission results in debriefing. If set and there was something about `STR_FRIENDLY_VIP`(see below) in recovery processing, this rule would be used to set state title:
 ```cpp
-	if (ruleDeploy && ruleDeploy->getExtendedObjectiveType() == "STR_EVACUATION")
-	{
-		success = true;
-		if ((vipsLost > 0 && (vipsSaved * 4) < vipsLost) || (vipsSaved == 0 && playersSurvived == 0)) // if we saved too few VIPs or if there were no VIPs and we lost all soldiers
+		if (_ruleDeploy->getExtendedObjectiveType() == OBJECTIVE_EVACUATION && (vipsLost > 0 || vipsSaved > 0))
 		{
-			_txtTitle->setText(tr("STR_EVACUATION_FAILED"));
-			success = false;
-			if (!objectiveFailedText.empty())
+			success = true;
+			if (vipsSaved == 0 || (vipsSaved * 4) < vipsLost)
 			{
-				addStat(objectiveFailedText, 1, objectiveFailedScore);
+				_txtTitle->setText(tr("STR_EVACUATION_FAILED"));
+				success = false;
+				if (!objectiveFailedText.empty())
+				{
+					addStat(objectiveFailedText, 1, objectiveFailedScore);
+				}
+			}
+			else if (vipsLost == 0 || (vipsLost * 4) < vipsSaved)
+			{
+				_txtTitle->setText(tr("STR_EVACUATION_SUCCESSFUL"));
+				if (!objectiveCompleteText.empty())
+				{
+					addStat(objectiveCompleteText, 1, objectiveCompleteScore);
+				}
+				//discard abort penalty. it's legal here
+				for (std::vector<DebriefingStat *>::iterator i = _stats.begin(); i != _stats.end(); ++i)
+				{
+					if ((*i)->item == "STR_MISSION_ABORTED")
+					{
+						_stats.erase(i);
+						break;
+					}
+				}
+			}
+			else
+			{
+				_txtTitle->setText(tr("STR_EVACUATION_COMPLETE"));
 			}
 		}
-		else if ((vipsSaved > 0 && (vipsLost * 4) < vipsSaved) || (vipsLost == 0 && deadSoldiers == 0 && playersMIA == 0)) // if we saved enough VIPs or if there were no VIPs and we saved all soldiers
-		{
-			_txtTitle->setText(tr("STR_EVACUATION_SUCCESSFUL"));
-			if (!objectiveCompleteText.empty())
-			{
-				addStat(objectiveCompleteText, 1, objectiveCompleteScore);
-			}
-		}
-		else // any other combination
-		{
-			_txtTitle->setText(tr("STR_EVACUATION_COMPLETE"));
-		}
-	}
 ``` 
-* `STR_EXTRACTION` - used for xcom agents evacuation (example - traps). Can have FTA styled VIPs and their recovery mechanic, but it does not affect on gameplay.
+* 2 #OBJECTIVE_ITEM_EXTRACTION - used to update debriefing title based on how many items, that are mission objectives (item ruleset property `missionObjective: true`) was recovered and compare to how many of them were spawned during the battlescape mission. This rule would be used to set state title:
 ```cpp
-	else if (ruleDeploy && ruleDeploy->getExtendedObjectiveType() == "STR_EXTRACTION")
-	{
-		success = true;
-		if (playersSurvived == 0)
-		{
-			_txtTitle->setText(tr("STR_EXTRACTION_FAILED"));
-			success = false;
-			if (!objectiveFailedText.empty())
-			{
-				addStat(objectiveFailedText, 1, objectiveFailedScore);
-			}
-		}
-		else if (deadSoldiers == 0 && playersMIA == 0)
-		{
-			_txtTitle->setText(tr("STR_EXTRACTION_SUCCESSFUL"));
-			if (!objectiveCompleteText.empty())
-			{
-				addStat(objectiveCompleteText, 1, objectiveCompleteScore);
-			}
-		}
-		else
-		{
-			_txtTitle->setText(tr("STR_EXTRACTION_COMPLETE"));
-		}
-	}
-```
-* `STR_ITEM_EXTRACTION` - used to update debriefing title based on how many items, that are mission objectives (item ruleset property `missionObjective: true`) was recovered and compare to how many of them were spawned during the battlescape mission. This rule would be used to set state title:
-```cpp
-		else if (ruleDeploy->getExtendedObjectiveType() == "STR_ITEM_EXTRACTION")
+		else if (_ruleDeploy->getExtendedObjectiveType() == OBJECTIVE_ITEM_EXTRACTION)
 		{
 			if (_recoveredItemObjs < 1)
 			{
@@ -85,6 +66,30 @@ In FtA I want to introduce many new mission concepts, scenarios, and mechanics t
 		}
 ```
 Thus, even if one objective item was recovered, the mission counts as a success.
+
+* 3 #OBJECTIVE_HACKING - used for missions where main objective is to hack in terminal (must have some battleobject with `isMissionObjective: true` and `useType: 0` on deployment map). 
+```cpp
+		else if (_ruleDeploy->getExtendedObjectiveType() == OBJECTIVE_HACKING)
+		{
+			if (!save->getSavedBattle()->isHackingObjectiveGained())
+			{
+				_txtTitle->setText(tr("STR_MISSION_FAILED"));
+				success = false;
+				if (!objectiveFailedText.empty())
+				{
+					addStat(objectiveFailedText, 1, objectiveFailedScore);
+				}
+			}
+			else
+			{
+				_txtTitle->setText(tr("STR_MISSION_ACCOMPLISHED"));
+				if (!objectiveCompleteText.empty())
+				{
+					addStat(objectiveCompleteText, 1, objectiveCompleteScore);
+				}
+			}
+		}
+```
 
 ### Altering deployment before map generation
 Two new properties to `alienDeployment` ruleset section were added:
