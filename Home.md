@@ -18,7 +18,7 @@ Some features were completely removed/not merged:
 * [Research Diary](https://openxcom.org/forum/index.php?topic=12355.0)
 
 ### Not used properties
-
+* arc/event/mission scripts `pactCountryTriggers` - there are no countries in FtA
 
 ### Removed user options
 
