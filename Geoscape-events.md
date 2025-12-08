@@ -45,5 +45,3 @@ events:
 
 ## Event scripts
 Event scripts are processed with Mastermind and also have `allowedProcessor`, `spawnGap` and `randomSpawnGap` properties (see [Mission Scripts additions](https://github.com/723Studio/OpenXcom_FTA/wiki/Mission-design-features#mission-script)).
-### Properties that are not supported
-`pactCountryTriggers` - there are no countries in FTA (all are infiltrated by lore)
