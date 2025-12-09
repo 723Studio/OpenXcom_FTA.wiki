@@ -11,6 +11,7 @@ This means, only submodding From the Ashes mastermod is allowed. Since 1.5 versi
 ## Removed OXC/OXCE Features
 Some features were completely removed/not merged:
 * [Research Diary](https://openxcom.org/forum/index.php?topic=12355.0)
+* No experience state and info display - only modified Experience state available with Ctrl + E or from extended links
 
 ### Not used properties
 * arc/event/mission scripts `pactCountryTriggers` - there are no countries in FtA
