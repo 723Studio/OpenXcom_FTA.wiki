@@ -1,86 +1,170 @@
-## Overview
+# Overview
 
-Covert operations are a very important feature of X-COM: From the Ashes feature, providing a lot of new gameplay experience for players. The operation can be launched from each base that meets all requirements and can involve personnel from this operation - soldiers, scientists, and engineers. All personnel technically stay assigned to the base and occupy living space, but stays unable for any other activities before the covert operation would be over. Soldiers are locked just as if they would be on a craft that is out from the base. Before operation starts, the player has to design its starting conditions - assign personnel and define items and armor sets for the squad. 
+Covert operations are a major gameplay feature in **X-COM: From the Ashes**.
 
-Depends on his or her choice operation odds and the required time for the operation are calculated. A lot of things are taking into account - squad composition and individual soldier stats and ranks with nonlinear impact for each value; armor and item requirements, bonuses for concealed-only weapons and penalties for heavy weapons taken, and many more. For example, to use psionic abilities player needs to add enough psi amps, or impact for psionic stats would be very limited.
- 
-Personally, I would like to keep all details in the backend and not reveal to players for them to figure it out on their own. I am OK with player guides if they would eventually appear, but it's very likely I will keep balancing things based on received feedback. 
+An operation can be launched from any base that meets its requirements. While an operation is running:
+- Assigned personnel remain attached to the base (still consuming living space), but are unavailable for other activities.
+- Assigned soldiers are locked similarly to being out on a craft.
+- Before launching, the player configures the operation: assigns personnel and selects the equipment and armor set.
 
-End values for operation odds and shown as their description, like "Good" chances of "Several weeks" for the duration. If operation success odds are greater than 100%, the duration is reduced a bit (nonlinear, depends on how much it is greater than 100). Users can get access to exact values using debug mode. There are future plans to get used of special perks for soldiers or special equipment that could additionally reduce the duration of covert operations or increase its odds.
+Operation **success odds** and **duration** are calculated from:
+- the operation rules (`covertOperations` ruleset entry),
+- squad composition and soldier stats (including non-linear effects for some stats),
+- some equipment/armor constraints and special item-category effects,
+- base bonuses,
+- difficulty modifiers.
 
-![New Covert operation UI](https://media.discordapp.net/attachments/701188029544529920/714180300737085470/unknown.png?width=1451&height=907)
+The UI intentionally shows only **approximate** results (e.g. “Good” chances, “Several weeks” duration). Exact values can be seen in debug mode.
 
-Once operation launched, some events can occur in its process, and once finished operation the game would decide its results. All covert operations can end with success, failure, or critical failure. Each covert operation can have its own geoscape entities to be added to the game on success or failure - score, funds, research, faction reputation, items, spawn events, and alien missions. It can even push the battlescape game with defined alien deployment! Is operation on its result provides any items, they would be added to battlescape and the player would have to recover them after the battle (geoscape-only items would be recovered after successful battle anyway). 
+> Note: Covert operations can resolve into **success**, **failure**, or **critical failure**.
 
-For failure case, if the deployment defined, the game rolls for critical failure, that would be very likely if initial chances were really low (difficulty setting affects that). 
+![New Covert operation UI](https://camo.githubusercontent.com/a487b4855f56c8f985d39b2bb63e4e1ea883145958bd4901b70284ec64388f79/68747470733a2f2f6d656469612e646973636f72646170702e6e65742f6174746163686d656e74732f3730313138383032393534343532393932302f3731343138303330303733373038353437302f756e6b6e6f776e2e706e673f77696474683d31343531266865696768743d393037)
 
-If covert operation ends without any tactical encounter, soldiers would still get some experience (witch is lowered a lot for failure and even more for critical failure). And if it was a failure, soldiers can get hurt or even die (M.I.A), the likeness of that depends on their stats, squad composition, additional skills (like psionics to foresee some problems or some other perks, that would be added later), and danger level and difficulty settings on the other side.
+Once launched, an operation advances daily. During the process it may spawn progress events. When it finishes, the game resolves the outcome and can apply a variety of consequences:
+- score, funds, loyalty
+- research unlock(s)
+- diplomacy reputation changes
+- item rewards
+- spawning a geoscape alien mission
+- pushing an immediate tactical battle via an alien deployment
 
-As you can see, the covert operation mechanic is rather a complex system with many details, and I am not describing it all for players to discover the game by themself. If you want to contribute FTA development process and contribute content for covert operations, feel free to PM me in Discord (Finnik#0294) and ask me anything about this system.
+If the operation generates a tactical battle, the operation’s assigned soldiers and its internal item container are used to set up the battlescape resolution.
 
-Covert operations mechanic development is not over, there are plans to add even more impact from soldiers stats based on my plans about the perk system. But the core of the system looks done, however, some QoL should be added for later alpha builds, as well as some deeper integration with game systems (logging of operations, end-game state statistics, etc.)
+# Rulesets
 
-## Rulesets
-Each operation is defined in `covertOperations` section.
-| Property| Data type | Description | Default |
+Each operation is defined in the `covertOperations:` section.
+
+The ruleset is loaded by the engine from YAML (see `src/Mod/RuleCovertOperation.cpp`). The list below reflects the **actual keys** read by the current code path.
+
+Field legend:
+- **Type** is the conceptual type as used in rulesets.
+- **Default** is the engine default if omitted.
+- “weighted list” means a mapping like `ID: weight` that is randomly chosen.
+
+| Name | Type | Meaning | Default / Notes |
 | --- | --- | --- | --- |
-| name | string | Used in the system to identify covert operation | required |
-| description | string | Describes the operation in its start state | |
-| successBackground / failureBackground| string | A background that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | |
-| successDescription / failureDescription | string |  Description that will be used for FinishCovertOperation state (when the operation was resolved with success or failure) | |
-| successMusic / failureMusic | string | Music that will be played on FinishCovertOperation state (when the operation was resolved with success or failure) | "GMMARS"/"GMLOSE" |
-| successEvent / failureEvent| string | Event, that would be spawned after the operation was resolved with success or failure | |
-| progressEvent | string | Event, that can be spawned in process of the operation | |
-| repeatProgressEvent | bool | Can progress operation event repeat its spawning? | false |
-| successScore / failureScore | int | Score, that would be added after the operation was resolved with success or failure. On critical failure `failureScore -= 300`, counts as XCOM_GEOSCAPE for loyalty | 0 |
-| successLoyalty / failureLoyalty| int | Direct loyalty score update with hardcoded 1 coefficient, that would be added after the operation was resolved with success or failure. | 0 |
-| successFunds / failureFunds | int | Funds, that would be added after the operation was resolved with success or failure. | 0 |
-| successItemsNames / failureItemNames | vector<pair<int, map<string, int> | A list of items with weights and number, that would be added after the operation was resolved with success or failure. Works like `randomProducedItems` (see [OXCE reference](https://www.ufopaedia.org/index.php/Ruleset_Reference_Nightly_(OpenXcom)#Manufacture)) | |
-| successWeightedItemList / failureWeightedItemList | weighted list | A weighted list of items, that would be added after the operation was resolved with success or failure. | |
-| successResearchList / failureResearchList | vector::string | A list of researches, that would be added after the operation was resolved with success or failure. | |
-| successMissions / failureMissions | weighted list | A weighted list of missions, that would be used to generate alien mission after the operation was resolved with success or failure. | |
-| instantTrapDeployment | weighted list | A weighted list of AlienDeployments, that would be used to choose the deployment to generate battlescape game, and would be pushed with operation's soldiers and its item container if the operation was failed and atrap was rolled (see. `trapChance`). | |
-| instantSuccessDeployment | weighted list | A weighted list of AlienDeployments, that would be used to choose the deployment to generate battlescape game, and would be pushed with operation's soldiers and its item container if operation ends with success. | |
-| requiredReputationLvl | map (string to int) | A list of faction reputation levels, that is needed to start covert operation (to observe it in the list). | |
-| successReputationScore failureReputationScore | map (string to int) | A list of reputation scores, that would be added after the operation was resolved with success or failure. | |
-| requires | vector::string | A list of researches, that is needed to be discovered to start the operation. | |
-| requiresBaseFunc | vector::string | A list of base functionalities, that is needed to be presented on the base to start the operation. | |
-| soldierSlots | int | Ammount of soldiers required for this covert operaation, must be > 1 | 1 |
-| optionalSoldierSlots | int | Spots for additional soldiers, that would increase operation odds. | 0 |
-| scientistSlots | int | Spots for scientists, that would increase operation odds. | 0 |
-| engineerSlots | int | Spots for engineers, that would increase operation odds. | 0 |
-| optionalSoldierEffect | int | Efficiency of adding optional soldiers. Initially, `baseChances` are lowered by  optionalSoldierSlots  *  optionalSoldierEffect * 0.9, and then we add to chances optionalSoldierSlots  *  optionalSoldierEffect. So, if the player fills all slots he or she actually gets a 10% bonus compared to `baseChances` with default value. | 15 |
-| scientistEffect| int | Efficiency of adding optional scientists. Working in the same way, as optionalSoldierEffect.  | 10 |
-| engineerEffect| int | A chance to run the mission script. Working in the same way, as optionalSoldierEffect. | 10 |
-| baseChances| int | A value that would be used as the base value for calculating success chances for this covert operation. | 50 |
-| costs | int | Base value for the time that is needed to finish operation (in hours). | 0 |
-| progressEventChance | int | A chance to spawn progress event. | 0 |
-| trapChance | int | A chance to run battlescape game with a trap deployment. If it was critical failure of operation, chances are increased by 35%. | |
-| danger | int | A danger level of the operation. If set 0 operation is harmless, else defined how likely soldiers would be wounded or MIA on operation failure (critical failure increase harm effects). | 0 |
-| itemSpaceLimit | double | If set `-1` - operation has no limit for items size, else defines this limit. | -1 |
-| itemSpaceEffect | double | Not used currently. | 10 |
-| requiredItems | map (string to int) | A list of items required to start covert operation (check the code for it!). | |
-| requiredItemsEffect| int | A value for a penalty to operation chances for each missing required item. | 20 |
-| allowAllEquipment| bool | Tell the game to not apply the effects of heavy and concealed weapons for result chance. | false |
-| removeRequiredItemsOnSuccess | bool | Should we remove required items from the game on operation success? | true |
-| removeRequiredItemsOnFailure| bool | Should we remove required items from the game on operation failure? | false |
-| concealedItemsBonus| int | A value covert-only items calculation. If all items are concealed, chances are increased by `concealedItemsBonus * assignedSoldiersN`. For every heavy item `itemCatEffect = itemCatEffect - (heavy * concealedItemsBonus * 2 / assignedSoldiersN)` | 4 |
-| allowedArmor | vector::string | A list of allower armors (without any penalties). | |
-| armorEffect | int | A value for a penalty to operation chances for each not allowed armor. | 20 |
-| soldierTypeEffectiveness | map (string to int) | A list of soldier types effectiveness for this operation. | |
-| specialRule |string | A special hardcoded magic strings, used for processing special FtA campaign plot processing. Can process values - STR_INITIAL_REGIONAL_HQ (discovers advent HQ alien base). | |
+| `name` | string | Operation identifier (also the UI label) | **Required** |
+| `description` | string | Description shown on the start screen | empty |
+| `categories` | list<string> | Category tags used for odds calculation and UI display | empty |
+| `successBackground` / `failureBackground` | string | Background surface for finish screen | empty |
+| `successDescription` / `failureDescription` | string | Finish screen text | empty |
+| `successMusic` / `failureMusic` | string | Finish screen music track | empty (UI decides fallback) |
+| `successEvent` / `failureEvent` | string | Event spawned on success/failure | empty; validated in `afterLoad()` |
+| `progressEvent` | weighted list (events) | Event that can spawn during the operation | empty; chosen by weight |
+| `repeatProgressEvent` | bool | If false, progress event can be spawned at most once | `false` |
+| `progressEventChance` | int | Percent chance per day to spawn the chosen progress event | `0` |
+| `requires` | list<string> | Research that must be unlocked to see/start the operation | empty |
+| `requiresBaseFunc` | list<string> | Base functionality requirements | empty |
+| `allowedRoles` | list<int> | Allowed roles for assignment | empty |
+| `soldiersMin` | int | Minimum soldiers required | `1` (must be >= 1) |
+| `soldiersMax` | int | Maximum soldiers allowed | defaults to `soldiersMin` if omitted/0; must be >= `soldiersMin` |
+| `optionalSoldierEffect` | int | Bonus per extra soldier above `soldiersMin` | `0` |
+| `soldierTypeEffectiveness` | map<string,int> | Soldier-type effectiveness (%) by soldier ruleset type | empty |
+| `baseChances` | int | Base success chance before modifiers | `50` |
+| `costs` | int | Base duration in hours | `0` (must be >= 0) |
+| `danger` | int | Danger level affecting harm on failure/critical failure | `0` |
+| `trapChance` | int | Trap chance on failure when a trap deployment is defined | `0` (critical failure adds +35) |
+| `instantSuccessDeployment` | weighted list (alienDeployments) | Deployment to start immediately on success | empty |
+| `instantTrapDeployment` | weighted list (alienDeployments) | Deployment used as “trap” on failure | empty |
+| `successMissions` / `failureMissions` | weighted list (alienMissions) | Alien mission type spawned on success/failure | empty |
+| `successScore` / `failureScore` | int | Score applied on success/failure | `0` (critical failure also applies extra `-300` score) |
+| `successLoyalty` / `failureLoyalty` | int | Loyalty delta applied on success/failure | `0` |
+| `successFunds` / `failureFunds` | int | Funds delta applied on success/failure | `0` |
+| `successResearchList` / `failureResearchList` | list<string> | Research list; the engine unlocks the first unresearched entry from the list | empty |
+| `requiredReputationLvl` | map<string,int> | Reputation level thresholds required to see/start the operation | empty |
+| `successReputationScore` / `failureReputationScore` | map<string,int> | Reputation score deltas by diplomacy faction | empty |
+| `successItemNames` / `failureItemNames` | weighted list (item bundles) | Weighted item bundles that become operation rewards | empty; validated in `afterLoad()` |
+| `addSoldiers` | map<string,int> | Adds new soldiers of a given soldier type on completion | empty; validated in `afterLoad()` |
+| `requiredItems` | map<string,int> | Items required to start the operation | empty; validated in `afterLoad()` |
+| `bonusItems` | map<string,int> | “Bonus” items that improve odds when included | empty; validated in `afterLoad()` |
+| `bonusItemsEffect` | int | Odds penalty per missing bonus-item unit | `5` |
+| `removeRequiredItemsOnSuccess` | bool | Consume required items on success | `true` |
+| `removeRequiredItemsOnFailure` | bool | Consume required items on failure | `false` |
+| `allowAllEquipment` | bool | If true, disables heavy/concealable item-category effects | `false` |
+| `concealedItemsBonus` | int | Controls the concealed/heavy equipment odds effect | `20` |
+| `itemSpaceLimit` | double | Item-space limit (currently used by UI/logic that may evolve) | `-1` |
+| `itemSpaceEffect` | double | Currently not used in odds (kept for future/legacy) | `10` |
+| `allowedArmor` | list<string> | Armor types that avoid armor penalty | empty |
+| `armorEffect` | int | Odds penalty per soldier wearing non-allowed armor | `20` |
+| `specialRule` | string | Hardcoded special behaviors (FtA story hooks) | empty |
+| `listOrder` | int | List ordering weight for UI lists | `0` (filled from list order if 0) |
 
-## Calculation of success chance
+## Notes on a few fields
+
+- `progressEvent` is not a single string in current code; it is a **weighted chooser** of event IDs.
+- `requiredItems` are used as a **hard gate** to start the operation (Start button is hidden until the operation item container satisfies the required counts). They do **not** directly modify odds.
+- `bonusItems` affect odds (missing bonus items reduce odds).
+
+# Calculation of success chance
+
+The current odds and duration calculation is implemented in `src/Basescape/CovertOperationStartState.cpp`.
+
+## High-level flow
+
+1) **Base chance**
+- Start with `baseChances`.
+- Apply a difficulty multiplier to base chances.
+
+2) **Extra soldiers bonus**
+- If assigned soldiers > `soldiersMin`, add `(assigned - soldiersMin) * optionalSoldierEffect`.
+
+3) **Bonus items**
+- Missing “bonus items” apply a penalty: `bonusItemsEffect * missingCount`.
+
+4) **Armor constraint**
+- If `allowedArmor` is set, each soldier wearing armor not in the list applies `armorEffect` penalty.
+
+5) **Soldier stats contribution**
+- Categories decide which stats matter. For each assigned soldier, the code adds contributions (then normalizes by the number of primary categories and applies soldier-type effectiveness if configured):
+  - `STR_INVESTIGATION`: investigation, perception, interrogation
+  - `STR_INFILTRATION`: stealth, perception, interrogation, plus a non-linear bravery factor
+  - `STR_NEGOTIATION`: charisma
+  - `STR_DECEPTION`: deception, plus a non-linear bravery factor
+- Psi stats contribute if the game’s psi requirements are researched. Without psi readiness, psi strength still contributes defensively at a reduced rate.
+
+6) **Leadership / ranks**
+- Additional bonus is applied based on highest role-rank in squad (non-linear) and average rank.
+
+7) **Equipment category effects (FtA-specific)**
+- If `allowAllEquipment` is false:
+  - all-concealable loadouts get a bonus relative to mixed loadouts,
+  - heavy weapons apply an additional penalty,
+  - the magnitude is influenced by difficulty and `concealedItemsBonus`.
+
+8) **Base bonus + clamp**
+- Add base operation boost (from base intel/boost systems).
+- Clamp final chance to a maximum of 200.
+
+## Duration calculation
+
+- Start with `costs` (hours).
+- If final chances are above 100, duration is reduced using a non-linear function (higher “over 100” reduces time more), then rounded.
+
+## Resolution roll (success / failure / critical failure)
+
+Resolution occurs when `spent >= cost`.
+
+- Roll a number in `[0..99]`.
+- **Success** if `roll < successChance`.
+- **Critical failure** if `roll > successChance + critFailCoef`, where `critFailCoef` depends on difficulty.
+- On critical failure, score additionally decreases by 300.
+
+If a trap deployment is configured and the operation failed:
+- the engine rolls trap activation using `trapChance` (critical failure adds +35),
+- if triggered, a tactical mission is generated using the chosen trap deployment.
+
 ### Effective stat impact
-Some characteristics of a soldier have a non-linear effect on his contribution to the outcome of an operation. For this purpose, a special function has been developed that returns the result of the effect of a soldier's characteristic based on inputs. 
-In addition to the characteristic itself, for which the calculations are performed, 4 coefficients are passed to the function - a, b, c and d. Each of them is responsible for the nature of the graph of the characteristic from the result:
-![image](https://user-images.githubusercontent.com/45336117/202900145-734c83b0-3075-4fa7-a3ba-9d40282b7948.png)
-a - shifts the inflection of the graph to the right
+Some characteristics have a non-linear effect on their contribution. This is implemented as a helper function (see `statEffectCalc` in `CovertOperationStartState.cpp`).
 
-b - the slope of the inflection
+Conceptually, the function:
+- grows quickly around an inflection region,
+- saturates near an upper limit,
+- supports tuning via 4 coefficients `a, b, c, d`.
 
-c - limits values from above
-
-d - initial value of the function at 0
-
-https://docs.google.com/spreadsheets/d/1zKO1rI2bdYjnB7RuCmcYUNbm2wQ8g0_5ktUrCKcg9FU/edit?usp=sharing
+Coefficients meaning:
+- `a` — shifts the inflection to the right
+- `b` — controls steepness
+- `c` — upper limit
+- `d` — starting value at 0
+A spreadsheet used for tuning:
+- https://docs.google.com/spreadsheets/d/1zKO1rI2bdYjnB7RuCmcYUNbm2wQ8g0_5ktUrCKcg9FU/edit?usp=sharing
