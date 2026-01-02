@@ -1,10 +1,10 @@
-# Summary
+## Summary
 
 This feature adds a ruleset-driven diplomacy dialogue for FtA. Instead of a dialogue tree, the player is presented with a list of independent actions. Each action defines its own availability conditions and its effects.
 
 The dialogue is intended to be used from the diplomacy UI via the Talk button.
 
-# User flow
+## User flow
 
 1. The player opens the diplomacy screen for a faction.
 2. The player presses Talk.
@@ -18,23 +18,16 @@ The dialogue is intended to be used from the diplomacy UI via the Talk button.
    - enters “exit mode” (close prompt) and closes only on the next input, or
    - navigates to a different diplomacy screen (for example hiring personnel).
 
-# Data model
-
 ## diplomacyFactions additions
 
 Diplomacy factions may define dialogue visuals and greetings.
 
 Supported properties:
 
-- diplomacyBackground
-  - Optional. Overrides the regular faction background for the diplomacy dialogue screen.
-  - If not set, the regular background is used.
-
-- greetings
-  - Optional. Greeting strings are selected by reputation level.
-  - Format: map from reputation level (integer) to either:
-    - a single string, or
-    - a list of strings (a random entry is chosen each time the dialogue opens).
+| Field | Data type | Description | Required | Default |
+| --- | --- | --- | --- | --- |
+| diplomacyBackground | string | Overrides the regular faction background for the diplomacy dialogue screen. If not set, the regular background is used. | No | empty |
+| greetings | map<int, string \| seq<string>> | Greeting strings selected by reputation level. The value for each level may be either a single string or a list of strings (a random entry is chosen when the dialogue opens). | No | empty |
 
 Greeting selection logic:
 
@@ -57,34 +50,21 @@ Example:
         - STR_DIPLOMACY_GREETING_HOSTILE_2
 ```
 
-# diplomacyActions ruleset API
+## diplomacyActions ruleset API
 
 Diplomacy actions are defined under the diplomacyActions ruleset section. Each entry is independent.
 
-## Top-level properties
+## Top-level fields
 
-- type
-  - Required. Unique identifier of the action.
-
-- faction
-  - Required. The diplomacy faction type this action belongs to.
-  - Only actions matching the currently opened faction are considered.
-
-- text
-  - Required. The list entry displayed to the player.
-
-- tooltip
-  - Optional. Tooltip text shown on mouse-over.
-
-- listOrder
-  - Optional. Integer used for sorting actions in the dialogue list.
-  - Default is 0.
-
-- conditions
-  - Optional. Availability rules.
-
-- effects
-  - Optional. Applied when the player selects this action.
+| Field | Data type | Description | Required | Default |
+| --- | --- | --- | --- | --- |
+| type | string | Unique identifier of the action. | Yes | N/A |
+| faction | string | Diplomacy faction type this action belongs to. Only actions matching the currently opened faction are considered. | Yes | N/A |
+| text | string | List entry displayed to the player. | Yes | N/A |
+| tooltip | string | Tooltip text shown on mouse-over. | No | empty |
+| listOrder | int | Sorting key used in the dialogue list (ascending). | No | 0 |
+| conditions | map | Availability rules (logical AND). | No | empty |
+| effects | map | Effects applied when the player selects this action. | No | empty |
 
 ## Sorting and display
 
@@ -97,45 +77,24 @@ When the dialogue screen builds the list of actions, it:
    - remaining actions are sorted by listOrder ascending
    - for equal listOrder values, the order is preserved as defined in the ruleset (stable ordering)
 
-## Сonditions
+## conditions
 
 All conditions are combined using logical AND. If any condition fails, the action is hidden.
 
 Supported properties:
 
-- reputationLevelMin
-  - Map or list-of-maps of diplomacyFactionType → minimum reputation level (inclusive).
-
-- reputationLevelMax
-  - Map or list-of-maps of diplomacyFactionType → maximum reputation level (exclusive).
-
-- loyaltyMin, loyaltyMax
-  - Optional integer thresholds applied to global loyalty.
-  - loyaltyMax is exclusive.
-
-- fundsMin, fundsMax
-  - Optional integer thresholds applied to player funds.
-  - fundsMax is exclusive.
-
-- researchTriggers
-  - Optional map of researchType → boolean.
-  - If true, the research must be completed.
-  - If false, the research must not be completed.
-
-- itemTriggers
-  - Optional map of itemType → boolean.
-  - If true, the item must have been obtained.
-  - If false, the item must not have been obtained.
-
-- treaties
-  - Optional map of treatyId → boolean.
-  - If true, the faction must have the treaty.
-  - If false, the faction must not have the treaty.
-
-- timerCooldown
-  - Optional integer.
-  - If present, actions currently on cooldown for this faction are hidden.
-  - The cooldown is stored per faction and per action type.
+| Field | Data type | Description | Required | Default |
+| --- | --- | --- | --- | --- |
+| reputationLevelMin | map<string,int> \| seq<map<string,int>> | Minimum reputation level constraint (inclusive), keyed by diplomacy faction type. | No | empty |
+| reputationLevelMax | map<string,int> \| seq<map<string,int>> | Maximum reputation level constraint (exclusive), keyed by diplomacy faction type. | No | empty |
+| loyaltyMin | int | Minimum global loyalty constraint (inclusive). | No | unset |
+| loyaltyMax | int | Maximum global loyalty constraint (exclusive). | No | unset |
+| fundsMin | int | Minimum funds constraint (inclusive). | No | unset |
+| fundsMax | int | Maximum funds constraint (exclusive). | No | unset |
+| researchTriggers | map<string,bool> | Research completion constraints. If true, the research must be completed; if false, it must not be completed. | No | empty |
+| itemTriggers | map<string,bool> | Item obtained constraints. If true, the item must have been obtained; if false, it must not have been obtained. | No | empty |
+| treaties | map<string,bool> | Treaty presence constraints. If true, the treaty must be present; if false, it must not be present. | No | empty |
+| timerCooldown | int | If set and greater than 0, the action is hidden while on cooldown for this faction. The cooldown is stored per faction and per action type. | No | unset |
 
 Example:
 
@@ -159,41 +118,24 @@ Example:
       timerCooldown: 48
 ```
 
-## Effects
+## effects
 
 Effects are applied when the player selects an action.
 
 Supported properties:
 
-- responseText
-  - Optional. Text displayed in the reply area after selecting the action.
+| Field | Data type | Description | Required | Default |
+| --- | --- | --- | --- | --- |
+| responseText | string | Text displayed in the reply area after selecting the action. | No | empty |
+| reputationChanges | map<string,int> | Reputation score delta, keyed by diplomacy faction type. Reputation levels are recalculated after applying deltas. | No | empty |
+| eventScript | string | Runs the named event script. | No | empty |
+| funds | int | Funds delta applied to the player. | No | unset |
+| loyalty | int | Global loyalty delta applied to the player. | No | unset |
+| spawnMission | string | Spawns the specified alien mission (requires a geoscape context and an available base). | No | empty |
+| changeTreaty | map<string,bool> | Enables or disables treaties on the target faction. | No | empty |
+| specialNavigation | string | Special navigation command. Supported values: EXIT, HIRE_SOLDIERS. | No | NAV_NONE |
 
-- reputationChanges
-  - Optional map of diplomacyFactionType → delta reputation score.
-  - The reputation level is recalculated after applying deltas.
-
-- eventScript
-  - Optional. Runs the named event script.
-
-- funds
-  - Optional integer delta applied to player funds.
-
-- loyalty
-  - Optional integer delta applied to global loyalty.
-
-- spawnMission
-  - Optional. Spawns the specified alien mission (requires a geoscape context and an available base).
-
-- changeTreaty
-  - Optional map of treatyId → boolean.
-  - Enables or disables a treaty on the target faction.
-
-- specialNavigation
-  - Optional. One of:
-    - EXIT
-    - HIRE_SOLDIERS
-
-Special navigation behavior:
+## specialNavigation behavior
 
 - EXIT
   - The dialogue enters “exit mode”.
@@ -229,7 +171,7 @@ Example:
       specialNavigation: EXIT
 ```
 
-# Loading and validation
+## Loading and validation
 
 Diplomacy actions are loaded from rulesets and then cross-linked after loading.
 
@@ -243,7 +185,7 @@ During cross-linking (after-load phase), string references are resolved to rule 
 
 If a referenced rule cannot be resolved, the ruleset load fails (fail-fast) to prevent silent content errors.
 
-# Cooldowns
+## Cooldowns
 
 If an action defines conditions.timerCooldown, the action type is tracked on the faction as a cooldown timer.
 
@@ -251,7 +193,7 @@ If an action defines conditions.timerCooldown, the action type is tracked on the
 - While the cooldown is active, the action is hidden.
 - Cooldowns tick down with geoscape time progression.
 
-# Notes and recommended practices
+## Notes and recommended practices
 
 - Keep listOrder ranges sparse (for example 10, 20, 30) to allow inserting new actions later.
 - Use EXIT actions with very large listOrder to guarantee they are displayed at the bottom.
